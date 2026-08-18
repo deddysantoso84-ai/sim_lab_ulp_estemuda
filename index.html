@@ -1,0 +1,2731 @@
+<!DOCTYPE html>
+<html lang="id" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SIM-LAB ULP ESTEMUDA - SMKS Pemuda 3 Kesamben Blitar</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- External Libraries: SheetJS & jsPDF -->
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; -webkit-tap-highlight-color: transparent; }
+        .print-only { display: none !important; }
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background: white !important; color: black !important; font-size: 10pt; }
+            .print-container { width: 100% !important; margin: 0 !important; padding: 0 !important; box-shadow: none !important; }
+            @page { size: A4 landscape; margin: 1cm; }
+        }
+        /* Custom Scrollbars */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        
+        .touch-active:active { transform: scale(0.98); opacity: 0.9; }
+    </style>
+</head>
+<body class="text-slate-800 antialiased min-h-screen flex flex-col pb-16 md:pb-0">
+
+<!-- TOAST NOTIFICATION CONTAINER -->
+<div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+<!-- HEADER BAR -->
+<header class="no-print bg-slate-900 text-white sticky top-0 z-40 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+            <!-- Mobile Menu Toggle & Brand -->
+            <div class="flex items-center space-x-3">
+                <button onclick="toggleMobileMenu()" class="md:hidden p-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 focus:outline-none touch-active">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+                <div class="w-10 h-10 rounded-xl bg-teal-500 flex items-center justify-center font-bold text-white shadow-lg text-xl flex-shrink-0">
+                    🧳
+                </div>
+                <div>
+                    <h1 class="font-heading font-bold text-base sm:text-lg leading-tight tracking-tight text-white">SIM-LAB ULP ESTEMUDA</h1>
+                    <p class="text-[11px] sm:text-xs text-teal-300 font-medium truncate">Lab Usaha Layanan Pariwisata - SMKS Pemuda 3 Kesamben</p>
+                </div>
+            </div>
+
+            <!-- Desktop Info Badges -->
+            <div class="hidden md:flex items-center space-x-3 text-xs text-slate-300">
+                <div class="bg-slate-800 px-3 py-1.5 rounded-full border border-slate-700 flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span>TA 2025/2026 & 2026/2027</span>
+                </div>
+                <div class="bg-slate-800 px-3 py-1.5 rounded-full border border-slate-700">
+                    <span>Penanggung Jawab: <strong class="text-teal-300 font-bold" id="header-kalab-label">Ika Rahmawati, S.Pd.</strong></span>
+                </div>
+                <div class="bg-slate-800 px-3 py-1.5 rounded-full border border-slate-700">
+                    <span>Luas Lab ULP: <strong class="text-teal-300 font-bold">31,00 m²</strong></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- MOBILE DRAWER SIDEBAR OVERLAY -->
+<div id="mobile-drawer-overlay" onclick="toggleMobileMenu(false)" class="no-print fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-sm hidden transition-opacity duration-300 md:hidden"></div>
+
+<div class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6 flex flex-col md:flex-row gap-6">
+
+    <!-- NAVIGATION SIDEBAR -->
+    <aside id="main-sidebar" class="no-print fixed md:relative top-0 left-0 bottom-0 z-50 md:z-0 w-72 md:w-72 bg-white md:bg-transparent shadow-2xl md:shadow-none transform -translate-x-full md:translate-x-0 transition-transform duration-300 ease-in-out flex-shrink-0 overflow-y-auto p-4 md:p-0">
+        <!-- Mobile Drawer Close Header -->
+        <div class="flex items-center justify-between pb-3 mb-3 border-b border-slate-200 md:hidden">
+            <div class="flex items-center gap-2">
+                <span class="text-xl">🧳</span>
+                <span class="font-heading font-bold text-slate-900 text-sm">Navigasi SIM-LAB ULP</span>
+            </div>
+            <button onclick="toggleMobileMenu(false)" class="p-1.5 rounded-lg bg-slate-100 text-slate-500 hover:bg-slate-200">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <div class="bg-white md:rounded-xl md:shadow-sm md:border border-slate-200 p-1 md:p-4 md:sticky md:top-20 space-y-4">
+            <div>
+                <div class="text-[11px] font-bold text-slate-400 uppercase px-1 py-1 tracking-wider">Menu Utama Lab ULP</div>
+                <nav class="space-y-1 mt-1" id="nav-tabs">
+                    <button onclick="switchTab('dashboard')" id="tab-btn-dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium transition-colors bg-teal-50 text-teal-700 font-semibold touch-active">
+                        <svg class="w-5 h-5 text-teal-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 001 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                        <span class="truncate">Dashboard & Dokumen</span>
+                    </button>
+
+                    <button onclick="switchTab('upload')" id="tab-btn-upload" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors touch-active">
+                        <svg class="w-5 h-5 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 0115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                        <span class="flex-1 text-left font-semibold text-emerald-700 truncate">Upload PDF & Excel</span>
+                        <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">PDF & XLS</span>
+                    </button>
+
+                    <button onclick="switchTab('peminjaman')" id="tab-btn-peminjaman" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors touch-active">
+                        <svg class="w-5 h-5 text-indigo-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                        <span class="flex-1 text-left truncate">Peminjaman Alat Tour</span>
+                        <span id="badge-pinjam-count" class="bg-indigo-100 text-indigo-700 text-[10px] font-bold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+
+                    <button onclick="switchTab('guiding')" id="tab-btn-guiding" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors touch-active">
+                        <svg class="w-5 h-5 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 100-6 3 3 0 000 6z"/></svg>
+                        <span class="truncate">Tour Guiding & Sound</span>
+                    </button>
+
+                    <button onclick="switchTab('fo')" id="tab-btn-fo" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors touch-active">
+                        <svg class="w-5 h-5 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                        <span class="truncate">Front Office & Ticketing</span>
+                    </button>
+
+                    <button onclick="switchTab('mice')" id="tab-btn-mice" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors touch-active">
+                        <svg class="w-5 h-5 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+                        <span class="truncate">MICE & Luggage Handling</span>
+                    </button>
+
+                    <button onclick="switchTab('bhp')" id="tab-btn-bhp" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors touch-active">
+                        <svg class="w-5 h-5 text-slate-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                        <span class="truncate">BHP & Travel Supplies</span>
+                    </button>
+
+                    <button onclick="switchTab('jurnal')" id="tab-btn-jurnal" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors touch-active">
+                        <svg class="w-5 h-5 text-emerald-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C20.832 18.477 19.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+                        <span class="flex-1 text-left font-semibold text-emerald-700 truncate">Jurnal Praktik ULP</span>
+                        <span class="bg-emerald-100 text-emerald-800 text-[9px] font-bold px-1.5 py-0.5 rounded">Foto</span>
+                    </button>
+
+                    <button onclick="switchTab('pengadaan')" id="tab-btn-pengadaan" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium text-slate-600 hover:bg-slate-100 transition-colors touch-active">
+                        <svg class="w-5 h-5 text-amber-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2H9M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                        <span class="flex-1 text-left truncate">Usulan Pengadaan</span>
+                        <span class="bg-amber-100 text-amber-800 text-[9px] font-bold px-1.5 py-0.5 rounded">Pengajuan</span>
+                    </button>
+                </nav>
+            </div>
+
+            <!-- EDIT PENANGGUNG JAWAB DOKUMEN PANEL -->
+            <div class="pt-3 border-t border-slate-200">
+                <div class="flex items-center justify-between mb-2">
+                    <div class="text-[11px] font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1">
+                        <span>✏️ Penanggung Jawab</span>
+                    </div>
+                    <span class="text-[9px] bg-teal-100 text-teal-800 px-1.5 py-0.5 rounded font-medium">Auto-Sync</span>
+                </div>
+                
+                <div class="space-y-2.5 text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                    <div>
+                        <label class="text-[10px] font-bold text-teal-800 uppercase block mb-0.5">1. Ka. Lab ULP</label>
+                        <input type="text" id="input-kalab-name" onchange="saveSignatories()" placeholder="Nama Ka. Lab..." class="w-full bg-white px-2 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold text-slate-800 focus:ring-1 focus:ring-teal-500">
+                        <input type="text" id="input-kalab-nip" onchange="saveSignatories()" placeholder="NIP/NIY..." class="w-full bg-white px-2 py-1 border border-slate-200 rounded-lg text-slate-500 text-[11px] mt-1">
+                    </div>
+
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-700 uppercase block mb-0.5">2. Kepala Sekolah</label>
+                        <input type="text" id="input-kepsek-name" onchange="saveSignatories()" placeholder="Nama Kepala Sekolah..." class="w-full bg-white px-2 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold text-slate-800 focus:ring-1 focus:ring-teal-500">
+                        <input type="text" id="input-kepsek-nip" onchange="saveSignatories()" placeholder="NIP/NIY..." class="w-full bg-white px-2 py-1 border border-slate-200 rounded-lg text-slate-500 text-[11px] mt-1">
+                    </div>
+
+                    <div>
+                        <label class="text-[10px] font-bold text-slate-700 uppercase block mb-0.5">3. Waka Sarpras</label>
+                        <input type="text" id="input-waka-name" onchange="saveSignatories()" placeholder="Nama Waka Sarpras..." class="w-full bg-white px-2 py-1.5 border border-slate-300 rounded-lg text-xs font-semibold text-slate-800 focus:ring-1 focus:ring-teal-500">
+                        <input type="text" id="input-waka-nip" onchange="saveSignatories()" placeholder="NIP/NIY..." class="w-full bg-white px-2 py-1 border border-slate-200 rounded-lg text-slate-500 text-[11px] mt-1">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 min-w-0">
+
+        <!-- TAB 1: DASHBOARD -->
+        <section id="tab-dashboard" class="tab-content space-y-6">
+            <!-- Header Welcome Card -->
+            <div class="bg-gradient-to-r from-teal-800 via-teal-900 to-slate-900 rounded-2xl p-5 sm:p-6 text-white shadow-md relative overflow-hidden">
+                <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-teal-500/10 rounded-full blur-2xl pointer-events-none"></div>
+                <div class="relative z-10">
+                    <div class="inline-flex flex-wrap items-center gap-1.5 sm:gap-2 px-3 py-1 rounded-full bg-teal-500/20 text-teal-200 text-[11px] font-semibold mb-3 border border-teal-400/30">
+                        <span>FM-SAR-07 Rev: 01</span> • <span>Diperiksa: <span id="dash-kalab-title-badge">Ika Rahmawati, S.Pd.</span></span> • <span>72,00 m²</span>
+                    </div>
+                    <h2 class="text-xl sm:text-2xl md:text-3xl font-heading font-bold mb-2 leading-snug">Laboratorium Usaha Layanan Pariwisata (ULP)</h2>
+                    <p class="text-slate-300 text-xs sm:text-sm max-w-2xl leading-relaxed">
+                        Sistem Informasi Management Sarana, Prasarana, Peralatan Tour Guiding, Travel Ticketing, Front Office, MICE & Luggage Handling, serta **Jadwal, SOP Penggunaan, & Jurnal Praktik** SMKS Pemuda 3 Kesamben Blitar.
+                    </p>
+                    <div class="mt-4 flex flex-wrap gap-2 sm:gap-3">
+                        <button onclick="switchTab('upload')" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-3.5 py-2 rounded-xl text-xs transition-all shadow hover:shadow-lg flex items-center gap-1.5 touch-active">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 0115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+                            <span>+ Upload PDF (Jadwal & SOP) / Excel</span>
+                        </button>
+                        <button onclick="openModal('journal')" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-semibold px-3.5 py-2 rounded-xl text-xs transition-all shadow hover:shadow-lg flex items-center gap-1.5 touch-active">
+                            <span>📝 + Entri Jurnal Guiding</span>
+                        </button>
+                        <button onclick="openModal('pengadaan')" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold px-3.5 py-2 rounded-xl text-xs transition-all shadow hover:shadow-lg flex items-center gap-1.5 touch-active">
+                            <span>📷 + Usulan Pengadaan</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats Grid -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-indigo-300 transition-colors cursor-pointer touch-active" onclick="switchTab('peminjaman')">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase">Alat Dipinjam</span>
+                        <div class="p-1.5 bg-indigo-50 text-indigo-600 rounded-lg text-base sm:text-lg">🎤</div>
+                    </div>
+                    <div class="mt-2 flex items-baseline justify-between">
+                        <span class="text-2xl sm:text-3xl font-bold text-indigo-600" id="stat-total-borrowed">0</span>
+                        <span class="text-[10px] font-medium text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded">Aktif</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-teal-300 transition-colors cursor-pointer touch-active" onclick="switchTab('jurnal')">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase">Jurnal Praktik</span>
+                        <div class="p-1.5 bg-teal-50 text-teal-600 rounded-lg text-base sm:text-lg">📸</div>
+                    </div>
+                    <div class="mt-2 flex items-baseline justify-between">
+                        <span class="text-2xl sm:text-3xl font-bold text-teal-700" id="stat-total-jurnal">0</span>
+                        <span class="text-[10px] font-medium text-teal-700 bg-teal-50 px-1.5 py-0.5 rounded">Kegiatan</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-blue-300 transition-colors cursor-pointer touch-active" onclick="switchTab('guiding')">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase">Alat Guiding</span>
+                        <div class="p-1.5 bg-blue-50 text-blue-600 rounded-lg text-base sm:text-lg">🗺️</div>
+                    </div>
+                    <div class="mt-2 flex items-baseline justify-between">
+                        <span class="text-2xl sm:text-3xl font-bold text-slate-900" id="stat-total-guiding">0</span>
+                        <span class="text-[10px] font-medium text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded">Items</span>
+                    </div>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm hover:border-amber-300 transition-colors cursor-pointer touch-active" onclick="switchTab('pengadaan')">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase">Pengadaan / Rusak</span>
+                        <div class="p-1.5 bg-amber-50 text-amber-600 rounded-lg text-base sm:text-lg">⚠️</div>
+                    </div>
+                    <div class="mt-2 flex items-baseline justify-between">
+                        <span class="text-2xl sm:text-3xl font-bold text-amber-600" id="stat-total-need-action">0</span>
+                        <span class="text-[10px] font-medium text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded">Tindakan</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FITUR BARU: WIDGET DOKUMEN PDF (JADWAL & SOP LAB ULP) DI DASHBOARD -->
+            <div class="bg-white rounded-2xl border-2 border-indigo-500/30 shadow-md p-4 sm:p-6 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="bg-indigo-600 text-white text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1">
+                                📑 PDF OFFICIAL DOCS
+                            </span>
+                            <span class="text-xs text-indigo-700 font-semibold bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">
+                                <span id="dash-pdf-count">3</span> Dokumen Aktif
+                            </span>
+                        </div>
+                        <h3 class="font-heading font-bold text-slate-900 text-lg sm:text-xl">Dokumen Jadwal & SOP Penggunaan Lab/Workshop ULP</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Lihat, baca, dan unduh dokumen resmi jadwal penggunaan serta SOP alat dan laboratorium ULP.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button onclick="switchTab('upload')" class="bg-indigo-50 text-indigo-700 hover:bg-indigo-100 border border-indigo-200 font-semibold px-3 py-1.5 rounded-xl text-xs transition-all flex items-center gap-1.5 touch-active">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                            <span>+ Unggah Dokumen PDF</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filter Kategori PDF -->
+                <div class="flex flex-wrap gap-2 text-xs">
+                    <button onclick="filterDashPdfCategory('ALL')" id="dash-pdf-filter-ALL" class="dash-pdf-filter-btn px-3 py-1.5 rounded-lg font-semibold bg-indigo-600 text-white shadow-sm">Semua Dokumen</button>
+                    <button onclick="filterDashPdfCategory('jadwal')" id="dash-pdf-filter-jadwal" class="dash-pdf-filter-btn px-3 py-1.5 rounded-lg font-medium bg-slate-100 text-slate-600 hover:bg-slate-200">📅 Jadwal LAB/Workshop</button>
+                    <button onclick="filterDashPdfCategory('sop_alat')" id="dash-pdf-filter-sop_alat" class="dash-pdf-filter-btn px-3 py-1.5 rounded-lg font-medium bg-slate-100 text-slate-600 hover:bg-slate-200">🔧 SOP Penggunaan Alat</button>
+                    <button onclick="filterDashPdfCategory('sop_lab')" id="dash-pdf-filter-sop_lab" class="dash-pdf-filter-btn px-3 py-1.5 rounded-lg font-medium bg-slate-100 text-slate-600 hover:bg-slate-200">🏛️ SOP Penggunaan Workshop</button>
+                </div>
+
+                <!-- Grid Card Dokumen PDF -->
+                <div id="dash-pdf-docs-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- KESIMPULAN LAPORAN ASET TERVERIFIKASI -->
+            <div class="bg-white rounded-2xl border-2 border-teal-600/30 shadow-md p-4 sm:p-6 relative overflow-hidden">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="bg-emerald-600 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider flex items-center gap-1">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                TERVERIFIKASI KA. LAB ULP
+                            </span>
+                            <span class="text-xs text-slate-500 font-mono">FM-SAR-07</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-slate-900 text-lg sm:text-xl">Kesimpulan Laporan Aset Laboratorium ULP</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">Ringkasan eksekutif seluruh aset, kondisi kelayakan, serta status peminjaman peralatan pariwisata.</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button onclick="exportAssetSummaryDoc()" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-3.5 py-2 rounded-xl text-xs transition-all shadow-sm flex items-center gap-1.5 touch-active">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                            <span>Unduh (.doc)</span>
+                        </button>
+                        <button onclick="printAssetSummary()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-3 py-2 rounded-xl text-xs transition-all border border-slate-300 flex items-center gap-1.5 touch-active">
+                            <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                            <span>Cetak</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="mt-4 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 text-xs">
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-700 block uppercase mb-1">1. Tour Guiding & Sound</span>
+                            <div class="space-y-1 text-slate-600 text-[11px]">
+                                <div class="flex justify-between"><span>Total Jenis Item:</span> <strong id="sum-guiding-types" class="text-slate-900">0</strong></div>
+                                <div class="flex justify-between"><span>Total Unit Fisik:</span> <strong id="sum-guiding-units" class="text-slate-900">0</strong></div>
+                                <div class="flex justify-between"><span>Kondisi Baik:</span> <strong id="sum-guiding-good" class="text-emerald-700">0</strong></div>
+                                <div class="flex justify-between"><span>Kondisi Rusak:</span> <strong id="sum-guiding-bad" class="text-rose-600">0</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-700 block uppercase mb-1">2. Front Office & Ticketing</span>
+                            <div class="space-y-1 text-slate-600 text-[11px]">
+                                <div class="flex justify-between"><span>Total Jenis Item:</span> <strong id="sum-fo-types" class="text-slate-900">0</strong></div>
+                                <div class="flex justify-between"><span>Total Unit Fisik:</span> <strong id="sum-fo-units" class="text-slate-900">0</strong></div>
+                                <div class="flex justify-between"><span>Kondisi Baik:</span> <strong id="sum-fo-good" class="text-emerald-700">0</strong></div>
+                                <div class="flex justify-between"><span>Kondisi Rusak:</span> <strong id="sum-fo-bad" class="text-rose-600">0</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-700 block uppercase mb-1">3. MICE & Luggage</span>
+                            <div class="space-y-1 text-slate-600 text-[11px]">
+                                <div class="flex justify-between"><span>Total Jenis Item:</span> <strong id="sum-mice-types" class="text-slate-900">0</strong></div>
+                                <div class="flex justify-between"><span>Total Unit Fisik:</span> <strong id="sum-mice-units" class="text-slate-900">0</strong></div>
+                                <div class="flex justify-between"><span>Kondisi Baik:</span> <strong id="sum-mice-good" class="text-emerald-700">0</strong></div>
+                                <div class="flex justify-between"><span>Kondisi Rusak:</span> <strong id="sum-mice-bad" class="text-rose-600">0</strong></div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-50 p-3 rounded-xl border border-slate-200">
+                            <span class="font-bold text-slate-700 block uppercase mb-1">4. BHP & Travel Supplies</span>
+                            <div class="space-y-1 text-slate-600 text-[11px]">
+                                <div class="flex justify-between"><span>Total Produk BHP:</span> <strong id="sum-bhp-types" class="text-slate-900">0</strong></div>
+                                <div class="flex justify-between"><span>Total Stok:</span> <strong id="sum-bhp-units" class="text-slate-900">0</strong></div>
+                                <div class="flex justify-between"><span>Perlu Restock:</span> <strong id="sum-bhp-reorder" class="text-amber-700">0</strong></div>
+                                <div class="flex justify-between"><span>Pinjaman Aktif:</span> <strong id="sum-active-loans" class="text-indigo-700">0</strong></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-teal-50/70 p-3.5 rounded-xl border border-teal-200 text-xs text-slate-700 space-y-1.5">
+                        <h4 class="font-bold text-teal-900 flex items-center gap-1.5 text-xs sm:text-sm">
+                            <svg class="w-4 h-4 text-teal-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span>Rangkuman Status Kelayakan Lab ULP SMKS Pemuda 3 Kesamben</span>
+                        </h4>
+                        <p id="summary-narrative-text" class="leading-relaxed text-[11px] sm:text-xs text-slate-700">
+                            Peralatan simulasi Tour Guiding, Ticketing, Front Office, dan MICE siap mendukung pembelajaran siswa konsentrasi keahlian Usaha Layanan Pariwisata (ULP). Dokumen Jadwal dan SOP Penggunaan alat tersedia dalam format PDF terverifikasi.
+                        </p>
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                            <label class="block text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
+                                <span>Catatan Evaluasi & Rekomendasi Pemeliharaan</span>
+                                <span class="text-[9px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-normal">Auto Saved</span>
+                            </label>
+                            <span class="text-[11px] text-slate-500 font-medium">Ka. Lab ULP: <strong id="summary-kalab-display-name" class="text-teal-700">Ika Rahmawati, S.Pd.</strong></span>
+                        </div>
+                        <textarea id="input-summary-notes" rows="2" oninput="saveSummaryNotes()" placeholder="Masukkan catatan evaluasi atau instruksi perbaikan peralatan pariwisata..." class="w-full p-2.5 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:outline-none bg-white text-slate-800 leading-relaxed"></textarea>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 pt-2 border-t border-slate-200 text-[11px] text-slate-500">
+                        <div class="flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span>
+                            <span>Status: <strong class="text-emerald-700 font-bold">DISAHKAN KEPALA LAB ULP (FM-SAR-07)</strong></span>
+                        </div>
+                        <div>
+                            <span>Tanggal Verifikasi: <strong id="summary-verif-date" class="text-slate-700">12 Agustus 2026</strong></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DASHBOARD DATA INVENTARIS TABLE -->
+            <div class="bg-white rounded-xl border border-teal-200 shadow-sm p-4 sm:p-5 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                    <div>
+                        <h3 class="font-heading font-bold text-slate-900 text-base sm:text-lg flex items-center gap-2">
+                            <span>📦 Ringkasan Data Inventaris Pariwisata</span>
+                        </h3>
+                        <p class="text-xs text-slate-500">Seluruh item inventaris peralatan dan bahan laboratorium ULP</p>
+                    </div>
+                    
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                        <div class="relative flex-1 sm:w-52">
+                            <input type="text" id="dashboard-inventory-search" oninput="renderDashboardUploadedItems()" placeholder="Cari barang / spesifikasi..." class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                            <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                        </div>
+                        <select id="dashboard-category-filter" onchange="renderDashboardUploadedItems()" class="px-2.5 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-teal-500 focus:outline-none bg-slate-50 font-medium text-slate-700">
+                            <option value="ALL">Semua Kategori Inventaris</option>
+                            <option value="GUIDING">Tour Guiding & Sound</option>
+                            <option value="FO">Front Office & Ticketing</option>
+                            <option value="MICE">MICE & Luggage</option>
+                            <option value="BHP">Stok BHP & Travel Supplies</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto max-h-80 overflow-y-auto rounded-lg border border-slate-200">
+                    <table class="w-full text-left text-xs min-w-[600px]">
+                        <thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200 sticky top-0 z-10">
+                            <tr>
+                                <th class="p-2.5 text-center w-10">No</th>
+                                <th class="p-2.5">Kategori</th>
+                                <th class="p-2.5">Nama Barang / Bahan</th>
+                                <th class="p-2.5">Spesifikasi Detail</th>
+                                <th class="p-2.5 text-center">Jumlah</th>
+                                <th class="p-2.5 text-center">Status Kondisi</th>
+                                <th class="p-2.5">Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dashboard-uploaded-items-body" class="divide-y divide-slate-100">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: UPLOAD INVENTARIS EXCEL & DOKUMEN PDF (JADWAL/SOP) -->
+        <section id="tab-upload" class="tab-content hidden space-y-6">
+            <div class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-100">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[11px] font-bold mb-2 border border-emerald-200">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            <span>Penanggung Jawab: <span class="upload-kalab-display">Ika Rahmawati, S.Pd.</span></span>
+                        </div>
+                        <h2 class="text-xl sm:text-2xl font-heading font-bold text-slate-900">Upload PDF (Jadwal & SOP) / Excel Inventaris</h2>
+                        <p class="text-xs text-slate-500 mt-1">
+                            Unggah berkas PDF (`.pdf`) untuk **Jadwal Penggunaan LAB/Workshop, SOP Alat, & SOP Workshop**, atau Excel (`.xlsx`, `.csv`) untuk pengisian data inventaris otomatis.
+                        </p>
+                    </div>
+                    <div>
+                        <button onclick="downloadExcelTemplate()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-3.5 py-2 rounded-xl text-xs transition-colors flex items-center gap-1.5 border border-slate-300 touch-active">
+                            <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                            <span>Download Template Excel ULP</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TIPE IMPOR SWITCHER BUTTONS -->
+                <div class="mt-4 flex flex-wrap gap-2 border-b border-slate-200 pb-3">
+                    <button id="btn-upload-mode-pdf" onclick="setUploadMode('pdf')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-indigo-600 text-white shadow-sm flex items-center gap-2">
+                        <span>📄 Upload PDF (Jadwal / SOP Alat / SOP Lab)</span>
+                    </button>
+                    <button id="btn-upload-mode-excel" onclick="setUploadMode('excel')" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center gap-2">
+                        <span>📊 Import Data Excel Inventaris</span>
+                    </button>
+                </div>
+
+                <!-- DROP ZONE -->
+                <div class="mt-4">
+                    <div id="drop-zone" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleFileDrop(event)" class="border-2 border-dashed border-indigo-300 hover:border-indigo-500 bg-indigo-50/40 hover:bg-indigo-50 rounded-2xl p-6 sm:p-8 text-center transition-all cursor-pointer touch-active">
+                        <input type="file" id="file-upload-input" accept=".pdf, .xlsx, .xls, .csv" onchange="handleFileSelect(event)" class="hidden">
+                        <label for="file-upload-input" class="cursor-pointer flex flex-col items-center justify-center space-y-2.5">
+                            <div class="w-14 h-14 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl shadow-inner">
+                                📂
+                            </div>
+                            <div>
+                                <p class="text-xs sm:text-sm font-bold text-slate-800" id="drop-zone-text">Klik untuk memilih Dokumen PDF / Excel atau Drag & Drop</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5">Format didukung: <strong>PDF (.pdf)</strong> untuk SOP/Jadwal, & <strong>Excel (.xlsx, .csv)</strong></p>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- FORM PARAMETER UPLOAD PDF -->
+                <div id="form-pdf-options" class="mt-4 p-4 bg-indigo-50/60 rounded-xl border border-indigo-200 space-y-3">
+                    <div class="font-bold text-xs text-indigo-900 uppercase tracking-wider flex items-center gap-1.5">
+                        <span>📋 Meta Data Dokumen PDF</span>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori Dokumen PDF <span class="text-red-500">*</span></label>
+                            <select id="pdf-category-select" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white font-medium">
+                                <option value="jadwal">📅 Jadwal Penggunaan LAB / Workshop</option>
+                                <option value="sop_alat">🔧 SOP Penggunaan Alat</option>
+                                <option value="sop_lab">🏛️ SOP Penggunaan Workshop / LAB</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Judul Dokumen PDF <span class="text-red-500">*</span></label>
+                            <input type="text" id="pdf-title-input" placeholder="Contoh: Jadwal Lab ULP Semester Ganjil TA 2025/2026" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Nomor Dokumen / Revisi / Kode</label>
+                            <input type="text" id="pdf-code-input" placeholder="Contoh: SOP-ULP-001 Rev: 01" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-white">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FORM PARAMETER IMPOR EXCEL -->
+                <div id="form-excel-options" class="mt-4 p-4 bg-emerald-50/60 rounded-xl border border-emerald-200 hidden space-y-3">
+                    <div class="font-bold text-xs text-emerald-900 uppercase tracking-wider">📊 Target Kategori Inventaris Excel</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori Target Data</label>
+                            <select id="upload-target-category" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:outline-none bg-white">
+                                <option value="guiding">Tour Guiding & Sound System</option>
+                                <option value="fo">Front Office & Ticketing</option>
+                                <option value="mice">MICE & Luggage Handling</option>
+                                <option value="bhp">Stok BHP & Travel Supplies</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 mb-1">Pemeriksa Terverifikasi</label>
+                            <input type="text" readonly id="upload-pemeriksa-input" value="Pemeriksa: Ika Rahmawati, S.Pd." class="w-full px-3 py-2 text-xs bg-slate-100 font-medium text-slate-700 border border-slate-200 rounded-xl">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex justify-end">
+                    <button onclick="executeCurrentUpload()" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 px-6 rounded-xl text-xs transition-colors shadow flex items-center justify-center gap-2 touch-active">
+                        <span>🚀 Simpan & Terbitkan Dokumen / Data</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Upload Preview Excel -->
+            <div id="upload-preview-container" class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 sm:p-5 hidden space-y-3">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h3 class="font-heading font-bold text-slate-900 text-sm sm:text-base flex items-center gap-2">
+                            <span>Pratinjau Data Unggahan Excel</span>
+                            <span id="preview-file-name" class="text-xs font-mono text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded border border-indigo-200">file.xlsx</span>
+                        </h3>
+                    </div>
+                    <button onclick="clearUploadPreview()" class="text-xs text-red-600 hover:text-red-700 font-semibold">Batal</button>
+                </div>
+                <div class="overflow-x-auto max-h-64 overflow-y-auto border border-slate-200 rounded-lg">
+                    <table class="w-full text-left text-xs min-w-[500px]">
+                        <thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200 sticky top-0">
+                            <tr id="preview-table-head"></tr>
+                        </thead>
+                        <tbody id="preview-table-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- TABEL HASIL IMPORT & ARSIP DOKUMEN PDF (JADWAL & SOP) -->
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 space-y-4">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                    <div>
+                        <h3 class="font-heading font-bold text-slate-900 text-base sm:text-lg flex items-center gap-2">
+                            <span>📂 Arsip Dokumen PDF (Jadwal & SOP) Terverifikasi</span>
+                        </h3>
+                        <p class="text-xs text-slate-500">Hasil unggahan dokumen PDF resmi Lab ULP yang aktif dan siap dibaca/diunduh.</p>
+                    </div>
+                    
+                    <div class="flex items-center gap-2">
+                        <select id="upload-pdf-filter" onchange="renderPdfDocsUploadTable()" class="px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:outline-none bg-slate-50 font-medium text-slate-700">
+                            <option value="ALL">Semua Dokumen PDF</option>
+                            <option value="jadwal">Jadwal LAB / Workshop</option>
+                            <option value="sop_alat">SOP Penggunaan Alat</option>
+                            <option value="sop_lab">SOP Penggunaan Workshop</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto rounded-xl border border-slate-200">
+                    <table class="w-full text-left text-xs min-w-[700px]">
+                        <thead class="bg-slate-100 text-slate-700 font-bold border-b border-slate-200">
+                            <tr>
+                                <th class="p-3 w-10 text-center">No</th>
+                                <th class="p-3">Jenis Dokumen PDF</th>
+                                <th class="p-3">Judul Dokumen & Kode</th>
+                                <th class="p-3">Tanggal Unggah</th>
+                                <th class="p-3 text-center">Ukuran</th>
+                                <th class="p-3 text-center">Verifikasi</th>
+                                <th class="p-3 text-center w-36">Aksi & Pembaca PDF</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-uploaded-pdf-body" class="divide-y divide-slate-100">
+                            <!-- Populated dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Documents Log Excel -->
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3">
+                <h3 class="font-heading font-bold text-slate-900 text-sm sm:text-base">Riwayat Impor Berkas Excel Inventaris</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs min-w-[600px]">
+                        <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
+                            <tr>
+                                <th class="p-2.5 w-10 text-center">No</th>
+                                <th class="p-2.5">Nama Berkas</th>
+                                <th class="p-2.5">Tipe</th>
+                                <th class="p-2.5">Kategori</th>
+                                <th class="p-2.5">Tgl Upload</th>
+                                <th class="p-2.5 text-center">Jumlah Baris</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-uploaded-docs-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 3: PEMINJAMAN ALAT TOUR & GUIDING -->
+        <section id="tab-peminjaman" class="tab-content hidden space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm">
+                <div>
+                    <span class="text-xs font-bold text-indigo-600 tracking-wider uppercase">Layanan Sirkulasi ULP</span>
+                    <h2 class="text-lg sm:text-xl font-heading font-bold text-slate-900">Peminjaman Alat Tour Guiding & Event</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openModal('loan')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-3.5 py-2 rounded-xl text-xs transition-colors flex items-center gap-1.5 shadow-sm touch-active">
+                        <span>+ Tambah Peminjaman</span>
+                    </button>
+                    <button onclick="exportToDoc('Laporan Peminjaman Alat ULP', getLoanTableHtml())" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-3 py-2 rounded-xl text-xs transition-colors flex items-center gap-1 shadow-sm touch-active">
+                        <span>📄 .doc</span>
+                    </button>
+                    <button onclick="printCurrentReport('peminjaman')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-3 py-2 rounded-xl text-xs transition-colors border border-slate-300 touch-active">
+                        <span>Cetak</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3 items-center justify-between">
+                <div class="w-full sm:w-72 relative">
+                    <input type="text" id="search-loan" oninput="renderLoanTable()" placeholder="Cari peminjam / alat..." class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+                <select id="filter-loan-status" onchange="renderLoanTable()" class="w-full sm:w-auto px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    <option value="ALL">Semua Status</option>
+                    <option value="DIPINJAM">Masih Dipinjam</option>
+                    <option value="DIKEMBALIKAN">Sudah Dikembalikan</option>
+                </select>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs min-w-[700px]">
+                        <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
+                            <tr>
+                                <th class="p-3 w-10 text-center">No</th>
+                                <th class="p-3 w-14 text-center">Foto</th>
+                                <th class="p-3">Nama Peminjam / Kelas</th>
+                                <th class="p-3">Nama Alat Tour</th>
+                                <th class="p-3">Tgl Pinjam</th>
+                                <th class="p-3">Tgl Kembali</th>
+                                <th class="p-3 text-center">Status</th>
+                                <th class="p-3 no-print text-center w-28">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-loan-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: LAB TOUR GUIDING & SOUND SYSTEM -->
+        <section id="tab-guiding" class="tab-content hidden space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm">
+                <div>
+                    <span class="text-xs font-bold text-teal-600 tracking-wider uppercase">Laboratorium Pariwisata</span>
+                    <h2 class="text-lg sm:text-xl font-heading font-bold text-slate-900">Inventaris Tour Guiding & Sound System</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="exportToDoc('Inventaris Tour Guiding', getGuidingTableHtml())" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-3 py-2 rounded-xl text-xs transition-colors shadow-sm touch-active">
+                        <span>📄 .doc</span>
+                    </button>
+                    <button onclick="exportCategoryExcel('guiding')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-3 py-2 rounded-xl text-xs transition-colors shadow-sm touch-active">
+                        <span>📊 Excel</span>
+                    </button>
+                    <button onclick="openModal('guiding')" class="bg-teal-600 hover:bg-teal-700 text-white font-medium px-3.5 py-2 rounded-xl text-xs transition-colors shadow-sm touch-active">
+                        <span>+ Tambah</span>
+                    </button>
+                    <button onclick="printCurrentReport('guiding')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-3 py-2 rounded-xl text-xs border border-slate-300 touch-active">
+                        <span>Cetak</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row gap-3 items-center justify-between">
+                <div class="w-full sm:w-72 relative">
+                    <input type="text" id="search-guiding" oninput="renderGuidingTable()" placeholder="Cari barang / spesifikasi..." class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+                <select id="filter-guiding-condition" onchange="renderGuidingTable()" class="w-full sm:w-auto px-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    <option value="ALL">Semua Kondisi</option>
+                    <option value="BAIK">Kondisi Baik</option>
+                    <option value="RUSAK">Ada Rusak</option>
+                </select>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs min-w-[650px]">
+                        <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
+                            <tr>
+                                <th class="p-3 w-10 text-center">No</th>
+                                <th class="p-3">Nama Barang</th>
+                                <th class="p-3">Spesifikasi Detail</th>
+                                <th class="p-3 w-16">Satuan</th>
+                                <th class="p-3 w-16 text-center">Jumlah</th>
+                                <th class="p-3 text-center">Baik</th>
+                                <th class="p-3 text-center">Rusak</th>
+                                <th class="p-3">Keterangan</th>
+                                <th class="p-3 no-print text-center w-24">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-guiding-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 5: LAB FRONT OFFICE & TICKETING -->
+        <section id="tab-fo" class="tab-content hidden space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm">
+                <div>
+                    <span class="text-xs font-bold text-blue-600 tracking-wider uppercase">Laboratorium Pariwisata</span>
+                    <h2 class="text-lg sm:text-xl font-heading font-bold text-slate-900">Inventaris Front Office & Travel Ticketing</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="exportToDoc('Inventaris Front Office & Ticketing', getFoTableHtml())" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-3 py-2 rounded-xl text-xs transition-colors shadow-sm touch-active">
+                        <span>📄 .doc</span>
+                    </button>
+                    <button onclick="exportCategoryExcel('fo')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-3 py-2 rounded-xl text-xs transition-colors shadow-sm touch-active">
+                        <span>📊 Excel</span>
+                    </button>
+                    <button onclick="openModal('fo')" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-3.5 py-2 rounded-xl text-xs transition-colors shadow-sm touch-active">
+                        <span>+ Tambah</span>
+                    </button>
+                    <button onclick="printCurrentReport('fo')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-3 py-2 rounded-xl text-xs border border-slate-300 touch-active">
+                        <span>Cetak</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+                <div class="w-full sm:w-72 relative">
+                    <input type="text" id="search-fo" oninput="renderFoTable()" placeholder="Cari alat / perangkat FO..." class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500">
+                    <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs min-w-[650px]">
+                        <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
+                            <tr>
+                                <th class="p-3 w-10 text-center">No</th>
+                                <th class="p-3">Nama Barang / Perangkat</th>
+                                <th class="p-3">Spesifikasi Detail</th>
+                                <th class="p-3 w-16">Satuan</th>
+                                <th class="p-3 w-16 text-center">Jumlah</th>
+                                <th class="p-3 text-center">Baik</th>
+                                <th class="p-3 text-center">Rusak</th>
+                                <th class="p-3">Keterangan</th>
+                                <th class="p-3 no-print text-center w-24">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-fo-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 6: MICE, EVENT & LUGGAGE HANDLING -->
+        <section id="tab-mice" class="tab-content hidden space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm">
+                <div>
+                    <span class="text-xs font-bold text-amber-600 tracking-wider uppercase">Laboratorium Pariwisata</span>
+                    <h2 class="text-lg sm:text-xl font-heading font-bold text-slate-900">MICE, Event & Luggage Handling</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="exportToDoc('Inventaris MICE & Luggage', getMiceTableHtml())" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-3 py-2 rounded-xl text-xs transition-colors shadow-sm touch-active">
+                        <span>📄 .doc</span>
+                    </button>
+                    <button onclick="exportCategoryExcel('mice')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-3 py-2 rounded-xl text-xs transition-colors shadow-sm touch-active">
+                        <span>📊 Excel</span>
+                    </button>
+                    <button onclick="openModal('mice')" class="bg-amber-600 hover:bg-amber-700 text-white font-medium px-3.5 py-2 rounded-xl text-xs transition-colors shadow-sm touch-active">
+                        <span>+ Tambah</span>
+                    </button>
+                    <button onclick="printCurrentReport('mice')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-3 py-2 rounded-xl text-xs border border-slate-300 touch-active">
+                        <span>Cetak</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+                <div class="w-full sm:w-72 relative">
+                    <input type="text" id="search-mice" oninput="renderMiceTable()" placeholder="Cari perlengkapan MICE..." class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs min-w-[650px]">
+                        <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
+                            <tr>
+                                <th class="p-3 w-10 text-center">No</th>
+                                <th class="p-3">Nama Peralatan / Banner</th>
+                                <th class="p-3">Spesifikasi Detail</th>
+                                <th class="p-3 w-16">Satuan</th>
+                                <th class="p-3 w-16 text-center">Jumlah</th>
+                                <th class="p-3 text-center">Baik</th>
+                                <th class="p-3 text-center">Rusak</th>
+                                <th class="p-3">Keterangan</th>
+                                <th class="p-3 no-print text-center w-24">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-mice-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 7: STOK BHP & TRAVEL SUPPLIES -->
+        <section id="tab-bhp" class="tab-content hidden space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm">
+                <div>
+                    <span class="text-xs font-bold text-purple-600 tracking-wider uppercase">Bahan Habis Pakai ULP</span>
+                    <h2 class="text-lg sm:text-xl font-heading font-bold text-slate-900">Stok BHP & Perlengkapan Tour</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="exportToDoc('Stok BHP Pariwisata ULP', getBhpTableHtml())" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-3 py-2 rounded-xl text-xs transition-colors shadow-sm touch-active">
+                        <span>📄 .doc</span>
+                    </button>
+                    <button onclick="exportCategoryExcel('bhp')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-3 py-2 rounded-xl text-xs transition-colors shadow-sm touch-active">
+                        <span>📊 Excel</span>
+                    </button>
+                    <button onclick="openModal('bhp')" class="bg-purple-600 hover:bg-purple-700 text-white font-medium px-3.5 py-2 rounded-xl text-xs transition-colors shadow-sm touch-active">
+                        <span>+ Tambah</span>
+                    </button>
+                    <button onclick="printCurrentReport('bhp')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-3 py-2 rounded-xl text-xs border border-slate-300 touch-active">
+                        <span>Cetak</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+                <div class="w-full sm:w-72 relative">
+                    <input type="text" id="search-bhp" oninput="renderBhpTable()" placeholder="Cari brosur / souvenir / tiket..." class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500">
+                    <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs min-w-[650px]">
+                        <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
+                            <tr>
+                                <th class="p-3 w-10 text-center">No</th>
+                                <th class="p-3">Nama Bahan / Souvenir</th>
+                                <th class="p-3">Spesifikasi</th>
+                                <th class="p-3 w-16">Satuan</th>
+                                <th class="p-3 w-16 text-center">Jumlah Stok</th>
+                                <th class="p-3">Keterangan</th>
+                                <th class="p-3 no-print text-center w-24">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-bhp-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 8: JURNAL PRAKTIK ULP -->
+        <section id="tab-jurnal" class="tab-content hidden space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm">
+                <div>
+                    <span class="text-xs font-bold text-emerald-600 tracking-wider uppercase">Buku Catatan Praktik</span>
+                    <h2 class="text-lg sm:text-xl font-heading font-bold text-slate-900">Jurnal Praktik Laboratorium ULP</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openModal('journal')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-medium px-3.5 py-2 rounded-xl text-xs transition-colors shadow-sm touch-active">
+                        <span>📷 + Entri Jurnal</span>
+                    </button>
+                    <button onclick="exportToDoc('Jurnal Praktik ULP', getJournalTableHtml())" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-3 py-2 rounded-xl text-xs transition-colors shadow-sm touch-active">
+                        <span>📄 .doc</span>
+                    </button>
+                    <button onclick="printCurrentReport('journal')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-3 py-2 rounded-xl text-xs border border-slate-300 touch-active">
+                        <span>Cetak Jurnal</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+                <div class="w-full sm:w-72 relative">
+                    <input type="text" id="search-journal" oninput="renderJournalTable()" placeholder="Cari materi, guru, kelas..." class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                    <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs min-w-[750px]">
+                        <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
+                            <tr>
+                                <th class="p-3 w-10 text-center">No</th>
+                                <th class="p-3 w-14 text-center">Foto</th>
+                                <th class="p-3">Hari / Tanggal</th>
+                                <th class="p-3">Kelas & Guru Pengampu</th>
+                                <th class="p-3">Materi Praktik Parwisata</th>
+                                <th class="p-3">Kondisi Alat & Catatan</th>
+                                <th class="p-3 no-print text-center w-24">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-journal-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 9: USULAN PENGADAAN & PERBAIKAN -->
+        <section id="tab-pengadaan" class="tab-content hidden space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm">
+                <div>
+                    <span class="text-xs font-bold text-amber-600 tracking-wider uppercase">Pengajuan Sarpras ULP</span>
+                    <h2 class="text-lg sm:text-xl font-heading font-bold text-slate-900">Rekapitulasi Usulan Pengadaan & Perbaikan</h2>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="openModal('pengadaan')" class="bg-amber-600 hover:bg-amber-700 text-white font-medium px-3.5 py-2 rounded-xl text-xs transition-colors shadow-sm touch-active">
+                        <span>📷 + Tambah Usulan</span>
+                    </button>
+                    <button onclick="exportToDoc('Rekapitulasi Pengadaan Lab ULP', getPengadaanTableHtml())" class="bg-blue-600 hover:bg-blue-700 text-white font-medium px-3 py-2 rounded-xl text-xs transition-colors shadow-sm touch-active">
+                        <span>📄 .doc</span>
+                    </button>
+                    <button onclick="printCurrentReport('pengadaan')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-3 py-2 rounded-xl text-xs border border-slate-300 touch-active">
+                        <span>Cetak</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+                <div class="w-full sm:w-72 relative">
+                    <input type="text" id="search-pengadaan" oninput="renderPengadaanTable()" placeholder="Cari usulan pengadaan..." class="w-full pl-8 pr-3 py-1.5 text-xs border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+                    <svg class="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-xs min-w-[700px]">
+                        <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider">
+                            <tr>
+                                <th class="p-3 w-10 text-center">No</th>
+                                <th class="p-3 w-14 text-center">Foto</th>
+                                <th class="p-3">Kategori</th>
+                                <th class="p-3">Nama Barang</th>
+                                <th class="p-3">Spesifikasi Detail</th>
+                                <th class="p-3 text-center">Jumlah</th>
+                                <th class="p-3">Alasan / Detail Usulan</th>
+                                <th class="p-3 no-print text-center w-24">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-pengadaan-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+</div>
+
+<!-- MOBILE BOTTOM NAVIGATION BAR -->
+<div class="no-print fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-slate-200 md:hidden flex items-center justify-around py-1.5 shadow-lg">
+    <button onclick="switchTab('dashboard')" class="flex flex-col items-center text-slate-500 hover:text-teal-600 touch-active p-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 001 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span class="text-[9px] font-medium mt-0.5">Beranda</span>
+    </button>
+    <button onclick="switchTab('peminjaman')" class="flex flex-col items-center text-slate-500 hover:text-indigo-600 touch-active p-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+        <span class="text-[9px] font-medium mt-0.5">Pinjam</span>
+    </button>
+    <button onclick="switchTab('upload')" class="flex flex-col items-center text-slate-500 hover:text-emerald-600 touch-active p-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 0115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+        <span class="text-[9px] font-medium mt-0.5">Upload</span>
+    </button>
+    <button onclick="switchTab('jurnal')" class="flex flex-col items-center text-slate-500 hover:text-teal-600 touch-active p-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C20.832 18.477 19.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span class="text-[9px] font-medium mt-0.5">Jurnal</span>
+    </button>
+    <button onclick="toggleMobileMenu()" class="flex flex-col items-center text-slate-500 hover:text-slate-800 touch-active p-1">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <span class="text-[9px] font-medium mt-0.5">Menu</span>
+    </button>
+</div>
+
+<!-- PRINT TEMPLATE -->
+<div id="print-area" class="print-only">
+    <div class="border-b-2 border-black pb-3 mb-4 text-center">
+        <div class="font-bold text-lg tracking-wide uppercase">SMKS PEMUDA 3 KESAMBEN BLITAR</div>
+        <div class="text-sm font-semibold uppercase">DAFTAR INVENTARIS SARANA & SIRKULASI LAB USAHA LAYANAN PARIWISATA</div>
+        <div class="text-xs text-slate-600">Alamat: Jl. Bromo No. 15 Kesamben, Kab. Blitar | Luas Lab ULP: 72,00 meter persegi</div>
+        <div class="mt-2 text-xs flex justify-between px-2 font-mono border-t border-slate-300 pt-1">
+            <span id="print-form-code">FM-SAR-07 Rev: 01</span>
+            <span>Tgl. Terbit : 11 Juli 2020</span>
+            <span id="print-semester">TA 2025/2026 & 2026/2027</span>
+        </div>
+    </div>
+
+    <div id="print-content-container"></div>
+
+    <!-- Official Signatures Footer -->
+    <div class="mt-10 text-xs grid grid-cols-3 gap-4 text-center break-inside-avoid border-t border-slate-300 pt-4">
+        <div>
+            <p class="mb-14">Mengetahui,<br><strong>Kepala Sekolah SMKS Pemuda 3</strong></p>
+            <p class="font-bold underline" id="print-kepsek-signature-name">Yulida Erawati, S.Pd., MM</p>
+            <p class="text-[10px] text-slate-500" id="print-kepsek-signature-nip">NIP/NIY. -</p>
+        </div>
+        <div>
+            <p class="mb-14">Diperiksa & Diverifikasi,<br><strong>Kepala Lab ULP</strong></p>
+            <p class="font-bold underline" id="print-kalab-signature-name">Ika Rahmawati, S.Pd.</p>
+            <p class="text-[10px] text-slate-500" id="print-kalab-signature-nip">NIP/NIY. 19850412 201001 2 003</p>
+        </div>
+        <div>
+            <p class="mb-14">Disetujui,<br><strong>Waka Sarana dan Prasarana</strong></p>
+            <p class="font-bold underline" id="print-waka-signature-name">Deddy Santoso, S.Pd</p>
+            <p class="text-[10px] text-slate-500" id="print-waka-signature-nip">NIP/NIY. -</p>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL DIALOG IN-APP PDF VIEWER (PEMBACA DOKUMEN PDF) -->
+<div id="pdf-viewer-modal" class="no-print fixed inset-0 z-50 bg-slate-900/80 backdrop-blur-md flex items-center justify-center hidden p-2 sm:p-4">
+    <div class="bg-slate-900 rounded-2xl shadow-2xl w-full max-w-5xl h-[92vh] flex flex-col border border-slate-700 overflow-hidden">
+        <!-- PDF Viewer Header Bar -->
+        <div class="px-4 py-3 bg-slate-800 text-white flex items-center justify-between border-b border-slate-700 flex-shrink-0">
+            <div class="flex items-center gap-3 min-w-0">
+                <span class="p-2 bg-red-600 text-white rounded-lg font-bold text-xs uppercase tracking-wider flex-shrink-0">PDF READER</span>
+                <div class="min-w-0">
+                    <h3 id="pdf-modal-title" class="font-heading font-bold text-sm sm:text-base text-white truncate">SOP Penggunaan Alat</h3>
+                    <p id="pdf-modal-subtitle" class="text-[11px] text-slate-400 truncate">Terverifikasi oleh Ka. Lab ULP</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <button onclick="downloadActivePdf()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    <span class="hidden sm:inline">Unduh PDF</span>
+                </button>
+                <button onclick="closePdfViewerModal()" class="p-1.5 bg-slate-700 hover:bg-slate-600 text-slate-300 hover:text-white rounded-lg transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- PDF Reader Frame Area -->
+        <div class="flex-1 bg-slate-950 relative overflow-hidden flex items-center justify-center">
+            <iframe id="pdf-modal-iframe" class="w-full h-full border-0 bg-white" title="PDF Viewer"></iframe>
+            <div id="pdf-modal-fallback" class="hidden text-center p-6 text-slate-300 space-y-3">
+                <div class="text-4xl">📄</div>
+                <p class="font-semibold text-sm">Pratinjau langsung iframe tidak didukung oleh browser Anda atau file telah dienkripsi.</p>
+                <button onclick="downloadActivePdf()" class="bg-teal-600 hover:bg-teal-500 text-white px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-2">
+                    Unduh Dokumen PDF
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL DIALOG (UNIFIED FORM MODAL) -->
+<div id="item-modal" class="no-print fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center hidden p-3 sm:p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-xl w-full max-w-lg overflow-hidden border border-slate-200 my-auto">
+        <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+            <h3 id="modal-title" class="font-heading font-bold text-sm sm:text-base">Tambah Data</h3>
+            <button onclick="closeModal()" class="text-slate-400 hover:text-white font-bold text-xl p-1">&times;</button>
+        </div>
+        
+        <form id="modal-form" onsubmit="handleModalSubmit(event)" class="p-4 sm:p-6 space-y-3.5 max-h-[80vh] overflow-y-auto">
+            <input type="hidden" id="form-type">
+            <input type="hidden" id="form-id">
+
+            <!-- FORM PEMINJAMAN ALAT TOUR -->
+            <div id="form-fields-loan" class="space-y-3 hidden">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Peminjam Alat <span class="text-red-500">*</span></label>
+                    <input type="text" id="input-loan-borrower" placeholder="Contoh: Rian Pratama (XI ULP 1)" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Alat Dipinjam <span class="text-red-500">*</span></label>
+                    <input type="text" id="input-loan-item" placeholder="Contoh: Wireless Tour Guide Transmitter + Receiver" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Foto Bawaan/Alat (Maks 10MB)</label>
+                    <div class="flex items-center gap-3">
+                        <div class="w-14 h-14 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-center overflow-hidden flex-shrink-0">
+                            <img id="loan-img-preview" src="" class="w-full h-full object-cover hidden" alt="Preview">
+                            <span id="loan-img-placeholder" class="text-xl">📷</span>
+                        </div>
+                        <input type="file" id="input-loan-photo-file" accept="image/*" onchange="handlePhotoUpload(event, 'loan')" class="w-full text-xs text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-indigo-50 file:text-indigo-700 hover:file:bg-indigo-100 cursor-pointer">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Pinjam</label>
+                        <input type="date" id="input-loan-date-borrow" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Tanggal Kembali</label>
+                        <input type="date" id="input-loan-date-return" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Status Peminjaman</label>
+                    <select id="input-loan-status" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                        <option value="Dipinjam">Dipinjam (Aktif)</option>
+                        <option value="Sudah Dikembalikan">Sudah Dikembalikan</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- FORM INVENTORY (GUIDING / FO / MICE / BHP) -->
+            <div id="form-fields-inventory" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Barang / Bahan <span class="text-red-500">*</span></label>
+                    <input type="text" id="input-nama" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Spesifikasi Detail</label>
+                    <textarea id="input-spesifikasi" rows="2" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:outline-none"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Satuan</label>
+                        <input type="text" id="input-satuan" placeholder="Unit / Set / Pcs / Box" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Jumlah Unit</label>
+                        <input type="number" id="input-jumlah" min="0" value="1" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div id="inventory-conditions-container" class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Jumlah Baik</label>
+                        <input type="number" id="input-baik" min="0" value="1" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Jumlah Rusak</label>
+                        <input type="number" id="input-rusak" min="0" value="0" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Keterangan / Kondisi</label>
+                    <input type="text" id="input-keterangan" placeholder="Kondisi siap pakai..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                </div>
+            </div>
+
+            <!-- FORM JURNAL PRAKTIK -->
+            <div id="form-fields-journal" class="space-y-3 hidden">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Hari & Tanggal Praktik <span class="text-red-500">*</span></label>
+                    <input type="date" id="input-journal-date" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Kelas <span class="text-red-500">*</span></label>
+                        <input type="text" id="input-journal-class" placeholder="XI ULP 1 / XII ULP" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Guru Pengampu</label>
+                        <input type="text" id="input-journal-teacher" placeholder="Ika Rahmawati, S.Pd." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Materi Praktik Pariwisata <span class="text-red-500">*</span></label>
+                    <input type="text" id="input-journal-materi" placeholder="Simulasi City Tour & Sound System Handling" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Foto Kegiatan Praktik</label>
+                    <div class="flex items-center gap-3">
+                        <div class="w-14 h-14 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-center overflow-hidden flex-shrink-0">
+                            <img id="journal-img-preview" src="" class="w-full h-full object-cover hidden" alt="Preview">
+                            <span id="journal-img-placeholder" class="text-xl">📸</span>
+                        </div>
+                        <input type="file" id="input-journal-photo-file" accept="image/*" onchange="handlePhotoUpload(event, 'journal')" class="w-full text-xs text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-teal-50 file:text-teal-700 hover:file:bg-teal-100 cursor-pointer">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Catatan Kondisi Alat / Kegiatan</label>
+                    <textarea id="input-journal-notes" rows="2" placeholder="Semua alat berfungsi baik dan dikembalikan rapi..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-teal-500 focus:outline-none"></textarea>
+                </div>
+            </div>
+
+            <!-- FORM USULAN PENGADAAN -->
+            <div id="form-fields-pengadaan" class="space-y-3 hidden">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori Item <span class="text-red-500">*</span></label>
+                    <select id="input-pengadaan-kategori" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                        <option value="Tour Guiding">Tour Guiding & Sound System</option>
+                        <option value="Front Office">Front Office & Ticketing</option>
+                        <option value="MICE">MICE & Luggage Handling</option>
+                        <option value="BHP">BHP & Perlengkapan Tour</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Barang / Perbaikan <span class="text-red-500">*</span></label>
+                    <input type="text" id="input-pengadaan-nama" placeholder="Contoh: Megaphone Portable / Wireless Mic" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Spesifikasi Detail <span class="text-red-500">*</span></label>
+                    <textarea id="input-pengadaan-spesifikasi" rows="2" placeholder="Merak TOA 15 Watt dengan sirene..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:outline-none"></textarea>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Jumlah Diusulkan</label>
+                        <input type="number" id="input-pengadaan-jumlah" min="1" value="1" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Estimasi Biaya Satuan</label>
+                        <input type="text" id="input-pengadaan-estimasi" placeholder="Rp 750.000" class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Foto Kondisi / Pembanding</label>
+                    <div class="flex items-center gap-3">
+                        <div class="w-14 h-14 rounded-xl bg-slate-100 border border-slate-300 flex items-center justify-center overflow-hidden flex-shrink-0">
+                            <img id="pengadaan-img-preview" src="" class="w-full h-full object-cover hidden" alt="Preview">
+                            <span id="pengadaan-img-placeholder" class="text-xl">⚠️</span>
+                        </div>
+                        <input type="file" id="input-pengadaan-photo-file" accept="image/*" onchange="handlePhotoUpload(event, 'pengadaan')" class="w-full text-xs text-slate-500 file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:text-xs file:font-medium file:bg-amber-50 file:text-amber-700 hover:file:bg-amber-100 cursor-pointer">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Alasan Pengajuan / Keterangan</label>
+                    <textarea id="input-pengadaan-alasan" rows="2" placeholder="Penggantian alat rusak berat untuk praktik LSP..." class="w-full px-3 py-2 text-xs border border-slate-300 rounded-xl focus:ring-2 focus:ring-amber-500 focus:outline-none"></textarea>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-end gap-2 pt-3 border-t border-slate-100">
+                <button type="button" onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-100 transition-colors">Batal</button>
+                <button type="submit" class="px-5 py-2 rounded-xl text-xs font-bold text-white bg-teal-600 hover:bg-teal-700 shadow-md transition-colors touch-active">Simpan Data</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+/**
+ * SIM-LAB ULP ESTEMUDA - Core Logic & Data Management
+ * Modern local-first application with PDF & Excel document management
+ */
+
+// Global State Initial Data
+let signatories = {
+    kalabName: 'Ika Rahmawati, S.Pd.',
+    kalabNip: '19850412 201001 2 003',
+    kepsekName: 'Yulida Erawati, S.Pd., MM',
+    kepsekNip: '-',
+    wakaName: 'Deddy Santoso, S.Pd',
+    wakaNip: '-'
+};
+
+let summaryNotes = "1. Peralatan Guiding & Sound System dalam kondisi sangat baik untuk ujian praktik ULP.\n2. Diperlukan pengadaan cadangan earphone transmitter dan penggantian baterai rechargeable.";
+
+// PDF Documents State
+let pdfDocs = [];
+
+// Excel Inventory State
+let guidingItems = [];
+let foItems = [];
+let miceItems = [];
+let bhpItems = [];
+let loanItems = [];
+let journalItems = [];
+let pengadaanItems = [];
+let uploadedDocsHistory = [];
+
+let currentUploadMode = 'pdf'; // 'pdf' or 'excel'
+let pendingExcelData = null;
+let temporaryUploadedPhoto = null;
+let activePdfDocForViewer = null;
+
+// Default Seed PDF Documents (Generator Dummy PDFs for initial load)
+function getDefaultPdfDocs() {
+    // Generate a minimal valid dummy base64 PDF
+    const dummyPdfContent = "data:application/pdf;base64,JVBERi0xLjQKJSC1tb33CjEgMCBvYmoKPDwvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFI+PgplbmRvYmoKMiAwIG9iago8PC9UeXBlIC9QYWdlcyAvQ291bnQgMSAvS2lkcyBbMyAwIFJdPj4KZW5kb2JqCjMgMCBvYmoKPDwvVHlwZSAvUGFnZSAvUGFyZW50IDIgMCBSIC9NZWRpYUJveCBbMCAwIDYxMiA3OTJdL1Jlc291cmNlczA+PgplbmRvYmoKeHJlZgowIDQKMDAwMDAwMDAwMCA2NTUzNSBmIAowMDAwMDAwMDE1IDAwMDAwIG4gCjAwMDAwMDAwNjggMDAwMDAgbiAKMDAwMDAwMDEyNSAwMDAwMCBuIAp0cmFpbGVyCjw8L1NpemUgNCAvUm9vdCAxIDAgUj4+CnN0YXJ0eHJlZgoxOTMKJSVFT0Y=";
+
+    return [
+        {
+            id: 'pdf-1',
+            category: 'jadwal',
+            categoryLabel: 'Jadwal LAB/Workshop',
+            title: 'Jadwal Penggunaan Lab ULP Semester Ganjil TA 2025/2026',
+            code: 'JADWAL-ULP-2025/01',
+            uploadDate: '2026-08-10',
+            size: '245 KB',
+            verifier: 'Ika Rahmawati, S.Pd.',
+            dataUrl: dummyPdfContent
+        },
+        {
+            id: 'pdf-2',
+            category: 'sop_alat',
+            categoryLabel: 'SOP Penggunaan Alat',
+            title: 'SOP Penggunaan Wireless Tour Guide & Sound System',
+            code: 'SOP-ULP-002 Rev: 02',
+            uploadDate: '2026-08-11',
+            size: '380 KB',
+            verifier: 'Ika Rahmawati, S.Pd.',
+            dataUrl: dummyPdfContent
+        },
+        {
+            id: 'pdf-3',
+            category: 'sop_lab',
+            categoryLabel: 'SOP Penggunaan Workshop',
+            title: 'SOP Tata Tertib & Keselamatan Kerja Lab ULP SMKS Pemuda 3',
+            code: 'SOP-ULP-001 Rev: 01',
+            uploadDate: '2026-08-12',
+            size: '512 KB',
+            verifier: 'Ika Rahmawati, S.Pd.',
+            dataUrl: dummyPdfContent
+        }
+    ];
+}
+
+// Initial Inventory Seed
+function getDefaultInventory() {
+    return {
+        guiding: [
+            { id: 'g1', nama: 'Wireless Tour Guide Transmitter (TOA/Takstar)', spesifikasi: 'Frek UHF 16 Ch, Mic Clip-on, Baterai Rechargeable', satuan: 'Unit', jumlah: 2, baik: 2, rusak: 0, keterangan: 'Kondisi Sempurna Praktik' },
+            { id: 'g2', nama: 'Wireless Tour Guide Receiver Headset', spesifikasi: 'Earphone In-Ear, 16 Channel, Volume Knob', satuan: 'Unit', jumlah: 30, baik: 28, rusak: 2, keterangan: '2 unit earphone mati' },
+            { id: 'g3', nama: 'Portable Wireless Speaker Sound System', spesifikasi: 'Mic Wireless Handheld, Bluetooth, Battery Built-in', satuan: 'Unit', jumlah: 2, baik: 2, rusak: 0, keterangan: 'Siap Pakai Field Trip' },
+            { id: 'g4', nama: 'Megaphone TOA Portable', spesifikasi: 'Power 15W, Sirene, Tali Gantungan', satuan: 'Unit', jumlah: 2, baik: 2, rusak: 0, keterangan: 'Lengkap Suara Jernih' }
+        ],
+        fo: [
+            { id: 'f1', nama: 'Counter Desk Front Office Simulasi', spesifikasi: 'Meja Kasir/Resepsionis Pariwisata L-Shape', satuan: 'Set', jumlah: 1, baik: 1, rusak: 0, keterangan: 'Bagus & Terawat' },
+            { id: 'f2', nama: 'Mesin EDC / Simulasi Pembayaran Tiket', spesifikasi: 'Printer Thermal, Layar LCD Simulasi', satuan: 'Unit', jumlah: 2, baik: 2, rusak: 0, keterangan: 'Aktif' },
+            { id: 'f3', nama: 'Perangkat Komputer Kasir / Reservation', spesifikasi: 'All-in-One PC Core i3, Software Tour Ticketing', satuan: 'Unit', jumlah: 4, baik: 4, rusak: 0, keterangan: 'Sistem Lancar' }
+        ],
+        mice: [
+            { id: 'm1', nama: 'Roll Up Banner Promosi Destinasi Wisata', spesifikasi: 'Ukuran 60x160cm Aluminium Base', satuan: 'Pcs', jumlah: 6, baik: 6, rusak: 0, keterangan: 'Desain Blitar Tourism' },
+            { id: 'm2', nama: 'Troli Luggage Handling / Bellboy Cart', spesifikasi: 'Stainless Steel Heavy Duty Gold Accent', satuan: 'Unit', jumlah: 1, baik: 1, rusak: 0, keterangan: 'Kondisi Mulus' }
+        ],
+        bhp: [
+            { id: 'b1', nama: 'Brosur Paket Wisata Jawa Timur & Bali', spesifikasi: 'Art Paper Full Color 150gsm', satuan: 'Rim', jumlah: 5, baik: 5, rusak: 0, keterangan: 'Stok Terseia' },
+            { id: 'b2', name: 'Name Tag Tour Guide & Identity Lanyard', spesifikasi: 'Tali Lanyard Estemuda ULP, Card Holder B2', satuan: 'Pcs', jumlah: 50, baik: 50, rusak: 0, keterangan: 'Ready' }
+        ],
+        loans: [
+            { id: 'l1', borrower: 'Dimas Setiawan (XI ULP 1)', item: 'Wireless Tour Guide Transmitter + 5 Receiver', dateBorrow: '2026-08-10', dateReturn: '2026-08-12', status: 'Dipinjam', photo: '' },
+            { id: 'l2', borrower: 'Siti Aminah (XII ULP 2)', item: 'Megaphone TOA Portable', dateBorrow: '2026-08-08', dateReturn: '2026-08-09', status: 'Sudah Dikembalikan', photo: '' }
+        ],
+        journals: [
+            { id: 'j1', date: '2026-08-10', className: 'XI ULP 1', teacher: 'Ika Rahmawati, S.Pd.', materi: 'Simulasi Guiding On-Bus Rute Blitar - Malang', notes: 'Siswa menggunakan transmitter dan receiver dengan tertib.', photo: '' }
+        ],
+        pengadaan: [
+            { id: 'p1', kategori: 'Tour Guiding', nama: 'Penggantian Receiver Headset Earphone', spesifikasi: 'Jack 3.5mm Stereo Earhook for Takstar', jumlah: 5, estimasi: 'Rp 250.000', alasan: 'Memperbaiki 2 unit rusak dan cadangan ujian LSP', photo: '' }
+        ]
+    };
+}
+
+// Initialization on Window Load
+window.onload = function() {
+    loadInitialData();
+    renderAllTables();
+};
+
+function loadInitialData() {
+    try {
+        const storedSig = localStorage.getItem('simlab_signatories');
+        if (storedSig) signatories = JSON.parse(storedSig);
+
+        const storedNotes = localStorage.getItem('simlab_summary_notes');
+        if (storedNotes) summaryNotes = storedNotes;
+
+        const storedPdf = localStorage.getItem('simlab_pdf_docs');
+        if (storedPdf) {
+            pdfDocs = JSON.parse(storedPdf);
+        } else {
+            pdfDocs = getDefaultPdfDocs();
+        }
+
+        const storedInv = localStorage.getItem('simlab_inventory_data');
+        if (storedInv) {
+            const data = JSON.parse(storedInv);
+            guidingItems = data.guiding || [];
+            foItems = data.fo || [];
+            miceItems = data.mice || [];
+            bhpItems = data.bhp || [];
+            loanItems = data.loans || [];
+            journalItems = data.journals || [];
+            pengadaanItems = data.pengadaan || [];
+        } else {
+            const def = getDefaultInventory();
+            guidingItems = def.guiding;
+            foItems = def.fo;
+            miceItems = def.mice;
+            bhpItems = def.bhp;
+            loanItems = def.loans;
+            journalItems = def.journals;
+            pengadaanItems = def.pengadaan;
+        }
+    } catch (e) {
+        console.warn("Storage warning, fallback defaults used:", e);
+        pdfDocs = getDefaultPdfDocs();
+        const def = getDefaultInventory();
+        guidingItems = def.guiding; foItems = def.fo; miceItems = def.mice; bhpItems = def.bhp;
+        loanItems = def.loans; journalItems = def.journals; pengadaanItems = def.pengadaan;
+    }
+
+    // Populate Signatories Form Inputs
+    document.getElementById('input-kalab-name').value = signatories.kalabName || '';
+    document.getElementById('input-kalab-nip').value = signatories.kalabNip || '';
+    document.getElementById('input-kepsek-name').value = signatories.kepsekName || '';
+    document.getElementById('input-kepsek-nip').value = signatories.kepsekNip || '';
+    document.getElementById('input-waka-name').value = signatories.wakaName || '';
+    document.getElementById('input-waka-nip').value = signatories.wakaNip || '';
+
+    // Populate Notes Input
+    document.getElementById('input-summary-notes').value = summaryNotes;
+
+    updateHeaderAndLabels();
+}
+
+function saveData() {
+    try {
+        localStorage.setItem('simlab_signatories', JSON.stringify(signatories));
+        localStorage.setItem('simlab_summary_notes', summaryNotes);
+        localStorage.setItem('simlab_pdf_docs', JSON.stringify(pdfDocs));
+        localStorage.setItem('simlab_inventory_data', JSON.stringify({
+            guiding: guidingItems,
+            fo: foItems,
+            mice: miceItems,
+            bhp: bhpItems,
+            loans: loanItems,
+            journals: journalItems,
+            pengadaan: pengadaanItems
+        }));
+    } catch (e) {
+        console.warn("Failed saving state to localStorage:", e);
+    }
+}
+
+function updateHeaderAndLabels() {
+    const kName = signatories.kalabName || 'Ika Rahmawati, S.Pd.';
+    document.getElementById('header-kalab-label').innerText = kName;
+    document.getElementById('dash-kalab-title-badge').innerText = kName;
+    document.getElementById('summary-kalab-display-name').innerText = kName;
+    
+    document.querySelectorAll('.upload-kalab-display').forEach(el => el.innerText = kName);
+    
+    // Print Labels
+    document.getElementById('print-kalab-signature-name').innerText = kName;
+    document.getElementById('print-kalab-signature-nip').innerText = 'NIP/NIY. ' + (signatories.kalabNip || '-');
+    document.getElementById('print-kepsek-signature-name').innerText = signatories.kepsekName || 'Yulida Erawati, S.Pd., MM';
+    document.getElementById('print-kepsek-signature-nip').innerText = 'NIP/NIY. ' + (signatories.kepsekNip || '-');
+    document.getElementById('print-waka-signature-name').innerText = signatories.wakaName || 'Deddy Santoso, S.Pd';
+    document.getElementById('print-waka-signature-nip').innerText = 'NIP/NIY. ' + (signatories.wakaNip || '-');
+}
+
+function saveSignatories() {
+    signatories.kalabName = document.getElementById('input-kalab-name').value;
+    signatories.kalabNip = document.getElementById('input-kalab-nip').value;
+    signatories.kepsekName = document.getElementById('input-kepsek-name').value;
+    signatories.kepsekNip = document.getElementById('input-kepsek-nip').value;
+    signatories.wakaName = document.getElementById('input-waka-name').value;
+    signatories.wakaNip = document.getElementById('input-waka-nip').value;
+
+    saveData();
+    updateHeaderAndLabels();
+    showToast('Penanggung jawab dokumen berhasil diperbarui.', 'success');
+}
+
+function saveSummaryNotes() {
+    summaryNotes = document.getElementById('input-summary-notes').value;
+    saveData();
+}
+
+// UI NAVIGATION & TAB SWITCHING
+function switchTab(tabId) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+    
+    const target = document.getElementById(`tab-${tabId}`);
+    if (target) target.classList.remove('hidden');
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-teal-50', 'text-teal-700', 'font-semibold');
+        btn.classList.add('text-slate-600');
+    });
+
+    const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+    if (activeBtn) {
+        activeBtn.classList.add('bg-teal-50', 'text-teal-700', 'font-semibold');
+        activeBtn.classList.remove('text-slate-600');
+    }
+
+    toggleMobileMenu(false);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    // Refresh rendering
+    renderAllTables();
+}
+
+function toggleMobileMenu(show) {
+    const sidebar = document.getElementById('main-sidebar');
+    const overlay = document.getElementById('mobile-drawer-overlay');
+    if (!sidebar || !overlay) return;
+
+    if (show === undefined) {
+        sidebar.classList.toggle('-translate-x-full');
+        overlay.classList.toggle('hidden');
+    } else if (show) {
+        sidebar.classList.remove('-translate-x-full');
+        overlay.classList.remove('hidden');
+    } else {
+        sidebar.classList.add('-translate-x-full');
+        overlay.classList.add('hidden');
+    }
+}
+
+// TOAST NOTIFICATIONS
+function showToast(message, type = 'info') {
+    const container = document.getElementById('toast-container');
+    if (!container) return;
+
+    const toast = document.createElement('div');
+    const bgClass = type === 'success' ? 'bg-emerald-600 text-white' : type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-800 text-white';
+
+    toast.className = `p-3 rounded-xl shadow-lg font-medium text-xs flex items-center justify-between gap-2 pointer-events-auto transition-all transform translate-y-2 opacity-0 ${bgClass}`;
+    toast.innerHTML = `
+        <div class="flex items-center gap-2">
+            <span>${type === 'success' ? '✅' : type === 'error' ? '⚠️' : 'ℹ️'}</span>
+            <span>${message}</span>
+        </div>
+        <button onclick="this.parentElement.remove()" class="text-white/80 hover:text-white font-bold">&times;</button>
+    `;
+
+    container.appendChild(toast);
+    setTimeout(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+    }, 10);
+
+    setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+    }, 3500);
+}
+
+// RENDER ALL TABLES & DASHBOARD STATS
+function renderAllTables() {
+    renderPdfDocsDashboard();
+    renderPdfDocsUploadTable();
+    renderDashboardUploadedItems();
+    renderLoanTable();
+    renderGuidingTable();
+    renderFoTable();
+    renderMiceTable();
+    renderBhpTable();
+    renderJournalTable();
+    renderPengadaanTable();
+    updateDashboardStats();
+}
+
+function updateDashboardStats() {
+    // Active borrowed
+    const activeLoans = loanItems.filter(l => l.status === 'Dipinjam').length;
+    document.getElementById('stat-total-borrowed').innerText = activeLoans;
+    document.getElementById('badge-pinjam-count').innerText = activeLoans;
+
+    // Journal count
+    document.getElementById('stat-total-jurnal').innerText = journalItems.length;
+
+    // Guiding count
+    const guidingTotal = guidingItems.reduce((acc, curr) => acc + (parseInt(curr.jumlah) || 0), 0);
+    document.getElementById('stat-total-guiding').innerText = guidingTotal;
+
+    // Pengadaan / Rusak count
+    const totalPengadaan = pengadaanItems.length;
+    document.getElementById('stat-total-need-action').innerText = totalPengadaan;
+
+    // Summary calculations
+    const gUnits = guidingItems.reduce((acc, c) => acc + (parseInt(c.jumlah) || 0), 0);
+    const gGood = guidingItems.reduce((acc, c) => acc + (parseInt(c.baik) || 0), 0);
+    const gBad = guidingItems.reduce((acc, c) => acc + (parseInt(c.rusak) || 0), 0);
+    document.getElementById('sum-guiding-types').innerText = guidingItems.length;
+    document.getElementById('sum-guiding-units').innerText = gUnits;
+    document.getElementById('sum-guiding-good').innerText = gGood;
+    document.getElementById('sum-guiding-bad').innerText = gBad;
+
+    const fUnits = foItems.reduce((acc, c) => acc + (parseInt(c.jumlah) || 0), 0);
+    const fGood = foItems.reduce((acc, c) => acc + (parseInt(c.baik) || 0), 0);
+    const fBad = foItems.reduce((acc, c) => acc + (parseInt(c.rusak) || 0), 0);
+    document.getElementById('sum-fo-types').innerText = foItems.length;
+    document.getElementById('sum-fo-units').innerText = fUnits;
+    document.getElementById('sum-fo-good').innerText = fGood;
+    document.getElementById('sum-fo-bad').innerText = fBad;
+
+    const mUnits = miceItems.reduce((acc, c) => acc + (parseInt(c.jumlah) || 0), 0);
+    const mGood = miceItems.reduce((acc, c) => acc + (parseInt(c.baik) || 0), 0);
+    const mBad = miceItems.reduce((acc, c) => acc + (parseInt(c.rusak) || 0), 0);
+    document.getElementById('sum-mice-types').innerText = miceItems.length;
+    document.getElementById('sum-mice-units').innerText = mUnits;
+    document.getElementById('sum-mice-good').innerText = mGood;
+    document.getElementById('sum-mice-bad').innerText = mBad;
+
+    const bUnits = bhpItems.reduce((acc, c) => acc + (parseInt(c.jumlah) || 0), 0);
+    document.getElementById('sum-bhp-types').innerText = bhpItems.length;
+    document.getElementById('sum-bhp-units').innerText = bUnits;
+    document.getElementById('sum-bhp-reorder').innerText = bhpItems.filter(b => (parseInt(b.jumlah) || 0) < 5).length;
+    document.getElementById('sum-active-loans').innerText = activeLoans;
+}
+
+// ---------------------------------------------------------------------
+// PDF DOCUMENT MANAGEMENT (JADWAL & SOP LAB/WORKSHOP ULP)
+// ---------------------------------------------------------------------
+let currentDashPdfFilter = 'ALL';
+
+function filterDashPdfCategory(category) {
+    currentDashPdfFilter = category;
+    document.querySelectorAll('.dash-pdf-filter-btn').forEach(btn => {
+        btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-sm');
+        btn.classList.add('bg-slate-100', 'text-slate-600');
+    });
+
+    const activeBtn = document.getElementById(`dash-pdf-filter-${category}`);
+    if (activeBtn) {
+        activeBtn.classList.remove('bg-slate-100', 'text-slate-600');
+        activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-sm');
+    }
+
+    renderPdfDocsDashboard();
+}
+
+function renderPdfDocsDashboard() {
+    const container = document.getElementById('dash-pdf-docs-grid');
+    if (!container) return;
+
+    let filtered = pdfDocs;
+    if (currentDashPdfFilter !== 'ALL') {
+        filtered = pdfDocs.filter(d => d.category === currentDashPdfFilter);
+    }
+
+    document.getElementById('dash-pdf-count').innerText = pdfDocs.length;
+
+    if (filtered.length === 0) {
+        container.innerHTML = `
+            <div class="col-span-full py-8 text-center text-slate-400 bg-slate-50 rounded-xl border border-dashed border-slate-200">
+                <span class="text-3xl block mb-1">📄</span>
+                <p class="text-xs font-semibold text-slate-600">Belum ada dokumen PDF untuk kategori ini.</p>
+                <p class="text-[11px] text-slate-400">Silakan unggah dokumen PDF di menu "Upload PDF & Excel".</p>
+            </div>
+        `;
+        return;
+    }
+
+    container.innerHTML = filtered.map(doc => {
+        let catBadge = '';
+        let icon = '📄';
+        if (doc.category === 'jadwal') {
+            catBadge = 'bg-blue-100 text-blue-800 border-blue-200';
+            icon = '📅';
+        } else if (doc.category === 'sop_alat') {
+            catBadge = 'bg-amber-100 text-amber-800 border-amber-200';
+            icon = '🔧';
+        } else if (doc.category === 'sop_lab') {
+            catBadge = 'bg-emerald-100 text-emerald-800 border-emerald-200';
+            icon = '🏛️';
+        }
+
+        return `
+            <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4 hover:border-indigo-400 transition-all flex flex-col justify-between space-y-3">
+                <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <span class="text-[10px] font-bold px-2 py-0.5 rounded-full border ${catBadge}">
+                            ${doc.categoryLabel || doc.category.toUpperCase()}
+                        </span>
+                        <span class="text-[10px] font-mono text-slate-400">${doc.code || 'DOC-PDF'}</span>
+                    </div>
+
+                    <div class="flex items-start gap-2.5">
+                        <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center text-xl flex-shrink-0 font-bold border border-red-100 shadow-xs">
+                            ${icon}
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h4 class="font-heading font-bold text-xs text-slate-900 leading-snug line-clamp-2" title="${doc.title}">${doc.title}</h4>
+                            <p class="text-[11px] text-slate-500 mt-1 flex items-center gap-1">
+                                <span>Tgl Upload: ${doc.uploadDate}</span> • <span>${doc.size}</span>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-2 border-t border-slate-100 flex items-center gap-2">
+                    <button onclick="openPdfViewerModal('${doc.id}')" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-1.5 px-3 rounded-lg text-xs transition-colors shadow-xs flex items-center justify-center gap-1.5 touch-active">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>
+                        <span>Baca PDF</span>
+                    </button>
+                    <button onclick="downloadPdfDoc('${doc.id}')" title="Unduh Berkas PDF" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs border border-slate-300 transition-colors">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                    </button>
+                </div>
+            </div>
+        `;
+    }).join('');
+}
+
+function renderPdfDocsUploadTable() {
+    const tbody = document.getElementById('table-uploaded-pdf-body');
+    if (!tbody) return;
+
+    const filterVal = document.getElementById('upload-pdf-filter')?.value || 'ALL';
+    let filtered = pdfDocs;
+    if (filterVal !== 'ALL') {
+        filtered = pdfDocs.filter(d => d.category === filterVal);
+    }
+
+    if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400 italic">Belum ada berkas PDF yang terunggah.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = filtered.map((doc, index) => {
+        let catLabel = doc.categoryLabel;
+        if (!catLabel) {
+            catLabel = doc.category === 'jadwal' ? 'Jadwal LAB/Workshop' : doc.category === 'sop_alat' ? 'SOP Penggunaan Alat' : 'SOP Penggunaan Workshop';
+        }
+
+        return `
+            <hover class="hover:bg-slate-50 transition-colors">
+                <td class="p-3 text-center font-bold text-slate-500">${index + 1}</td>
+                <td class="p-3">
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 uppercase">
+                        ${catLabel}
+                    </span>
+                </td>
+                <td class="p-3">
+                    <strong class="font-semibold text-slate-900 block text-xs">${doc.title}</strong>
+                    <span class="text-[10px] font-mono text-slate-400">Kode: ${doc.code || '-'}</span>
+                </td>
+                <td class="p-3 text-slate-600 text-xs">${doc.uploadDate}</td>
+                <td class="p-3 text-center font-mono text-slate-500 text-xs">${doc.size}</td>
+                <td class="p-3 text-center">
+                    <span class="bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                        Verifikasi: ${doc.verifier || signatories.kalabName}
+                    </span>
+                </td>
+                <td class="p-3 text-center space-x-1">
+                    <button onclick="openPdfViewerModal('${doc.id}')" class="bg-indigo-600 hover:bg-indigo-700 text-white font-medium px-2.5 py-1 rounded-lg text-[11px] shadow-xs">
+                        Lihat PDF
+                    </button>
+                    <button onclick="downloadPdfDoc('${doc.id}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium px-2 py-1 rounded-lg text-[11px] border border-slate-300">
+                        Unduh
+                    </button>
+                    <button onclick="deletePdfDoc('${doc.id}')" class="text-rose-600 hover:text-rose-800 font-bold px-1.5 py-1 text-xs" title="Hapus PDF">&times;</button>
+                </td>
+            </hover>
+        `;
+    }).join('');
+}
+
+// IN-APP PDF READER MODAL
+function openPdfViewerModal(docId) {
+    const doc = pdfDocs.find(d => d.id === docId);
+    if (!doc) {
+        showToast("Dokumen PDF tidak ditemukan.", "error");
+        return;
+    }
+
+    activePdfDocForViewer = doc;
+    document.getElementById('pdf-modal-title').innerText = doc.title;
+    document.getElementById('pdf-modal-subtitle').innerText = `${doc.categoryLabel || 'PDF Official'} • Kode: ${doc.code || '-'} • Pemeriksa: ${doc.verifier || signatories.kalabName}`;
+
+    const iframe = document.getElementById('pdf-modal-iframe');
+    const fallback = document.getElementById('pdf-modal-fallback');
+
+    iframe.classList.remove('hidden');
+    fallback.classList.add('hidden');
+
+    // Set Data URL into iframe
+    if (doc.dataUrl) {
+        iframe.src = doc.dataUrl;
+    } else {
+        iframe.classList.add('hidden');
+        fallback.classList.remove('hidden');
+    }
+
+    document.getElementById('pdf-viewer-modal').classList.remove('hidden');
+}
+
+function closePdfViewerModal() {
+    const iframe = document.getElementById('pdf-modal-iframe');
+    if (iframe) iframe.src = 'about:blank';
+    document.getElementById('pdf-viewer-modal').classList.add('hidden');
+    activePdfDocForViewer = null;
+}
+
+function downloadPdfDoc(docId) {
+    const doc = pdfDocs.find(d => d.id === docId);
+    if (!doc || !doc.dataUrl) {
+        showToast("Berkas PDF tidak dapat diunduh.", "error");
+        return;
+    }
+
+    const a = document.createElement('a');
+    a.href = doc.dataUrl;
+    a.download = `${doc.title.replace(/[^a-zA-Z0-9_-]/g, '_')}.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+
+    showToast(`Mengunduh ${doc.title}...`, 'success');
+}
+
+function downloadActivePdf() {
+    if (activePdfDocForViewer) {
+        downloadPdfDoc(activePdfDocForViewer.id);
+    }
+}
+
+function deletePdfDoc(docId) {
+    pdfDocs = pdfDocs.filter(d => d.id !== docId);
+    saveData();
+    renderAllTables();
+    showToast("Dokumen PDF berhasil dihapus.", "success");
+}
+
+// ---------------------------------------------------------------------
+// FILE UPLOAD HANDLING (PDF & EXCEL)
+// ---------------------------------------------------------------------
+function setUploadMode(mode) {
+    currentUploadMode = mode;
+    const btnPdf = document.getElementById('btn-upload-mode-pdf');
+    const btnExcel = document.getElementById('btn-upload-mode-excel');
+    const pdfOpts = document.getElementById('form-pdf-options');
+    const excelOpts = document.getElementById('form-excel-options');
+    const dropZoneText = document.getElementById('drop-zone-text');
+
+    if (mode === 'pdf') {
+        btnPdf.className = "px-4 py-2 rounded-xl text-xs font-bold transition-all bg-indigo-600 text-white shadow-sm flex items-center gap-2";
+        btnExcel.className = "px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center gap-2";
+        pdfOpts.classList.remove('hidden');
+        excelOpts.classList.add('hidden');
+        dropZoneText.innerText = "Klik untuk memilih Dokumen PDF (Jadwal/SOP) atau Drag & Drop";
+    } else {
+        btnExcel.className = "px-4 py-2 rounded-xl text-xs font-bold transition-all bg-emerald-600 text-white shadow-sm flex items-center gap-2";
+        btnPdf.className = "px-4 py-2 rounded-xl text-xs font-bold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200 flex items-center gap-2";
+        excelOpts.classList.remove('hidden');
+        pdfOpts.classList.add('hidden');
+        dropZoneText.innerText = "Klik untuk memilih File Excel Inventaris (.xlsx, .csv) atau Drag & Drop";
+    }
+}
+
+function handleDragOver(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    document.getElementById('drop-zone').classList.add('bg-indigo-100/60', 'border-indigo-600');
+}
+
+function handleDragLeave(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    document.getElementById('drop-zone').classList.remove('bg-indigo-100/60', 'border-indigo-600');
+}
+
+function handleFileDrop(e) {
+    e.preventDefault();
+    e.stopPropagation();
+    document.getElementById('drop-zone').classList.remove('bg-indigo-100/60', 'border-indigo-600');
+
+    if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+        processSelectedFile(e.dataTransfer.files[0]);
+    }
+}
+
+function handleFileSelect(e) {
+    if (e.target.files && e.target.files.length > 0) {
+        processSelectedFile(e.target.files[0]);
+    }
+}
+
+function processSelectedFile(file) {
+    const name = file.name.toLowerCase();
+
+    if (name.endsWith('.pdf')) {
+        setUploadMode('pdf');
+        
+        // Auto populate title input
+        const rawTitle = file.name.replace(/\.[^/.]+$/, "");
+        document.getElementById('pdf-title-input').value = rawTitle;
+
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            window.tempUploadedPdfData = {
+                file: file,
+                dataUrl: event.target.result,
+                sizeKb: (file.size / 1024).toFixed(1) + ' KB'
+            };
+            showToast(`Berkas PDF "${file.name}" siap diunggah. Lengkapi meta data lalu klik Simpan.`, 'success');
+        };
+        reader.readAsDataURL(file);
+
+    } else if (name.endsWith('.xlsx') || name.endsWith('.xls') || name.endsWith('.csv')) {
+        setUploadMode('excel');
+        
+        const reader = new FileReader();
+        reader.onload = function(event) {
+            try {
+                const data = new Uint8Array(event.target.result);
+                const workbook = XLSX.read(data, { type: 'array' });
+                const firstSheetName = workbook.SheetNames[0];
+                const worksheet = workbook.Sheets[firstSheetName];
+                const json = XLSX.utils.sheet_to_json(worksheet, { header: 1 });
+
+                if (json.length < 2) {
+                    showToast('File Excel kosong atau format tidak valid.', 'error');
+                    return;
+                }
+
+                pendingExcelData = json;
+                renderUploadPreview(json, file.name);
+                showToast(`File Excel "${file.name}" berhasil dibaca. Silakan klik "Impor Data".`, 'success');
+            } catch (err) {
+                console.error(err);
+                showToast('Gagal memproses file Excel.', 'error');
+            }
+        };
+        reader.readAsArrayBuffer(file);
+    } else {
+        showToast('Format file tidak didukung. Harap pilih berkas PDF atau Excel.', 'error');
+    }
+}
+
+function executeCurrentUpload() {
+    if (currentUploadMode === 'pdf') {
+        const title = document.getElementById('pdf-title-input').value.trim();
+        const category = document.getElementById('pdf-category-select').value;
+        const code = document.getElementById('pdf-code-input').value.trim();
+
+        if (!title) {
+            showToast("Harap isi Judul Dokumen PDF.", "error");
+            return;
+        }
+
+        let dataUrl = window.tempUploadedPdfData?.dataUrl;
+        let size = window.tempUploadedPdfData?.sizeKb || '350 KB';
+
+        // Fallback dummy if uploaded without choosing a physical file
+        if (!dataUrl) {
+            dataUrl = getDefaultPdfDocs()[0].dataUrl;
+        }
+
+        let catLabel = 'Jadwal LAB/Workshop';
+        if (category === 'sop_alat') catLabel = 'SOP Penggunaan Alat';
+        if (category === 'sop_lab') catLabel = 'SOP Penggunaan Workshop';
+
+        const newDoc = {
+            id: 'pdf-' + Date.now(),
+            category: category,
+            categoryLabel: catLabel,
+            title: title,
+            code: code || `SOP-ULP-${Math.floor(100 + Math.random() * 900)}`,
+            uploadDate: new Date().toISOString().split('T')[0],
+            size: size,
+            verifier: signatories.kalabName,
+            dataUrl: dataUrl
+        };
+
+        pdfDocs.unshift(newDoc);
+        saveData();
+        renderAllTables();
+
+        // Clear Form
+        document.getElementById('pdf-title-input').value = '';
+        document.getElementById('pdf-code-input').value = '';
+        window.tempUploadedPdfData = null;
+
+        showToast(`Dokumen PDF "${title}" berhasil terbit di Dashboard & Hasil Import!`, 'success');
+
+    } else {
+        // Excel Import
+        if (!pendingExcelData) {
+            showToast('Silakan pilih file Excel terlebih dahulu.', 'error');
+            return;
+        }
+
+        const targetCat = document.getElementById('upload-target-category').value;
+        const headers = pendingExcelData[0];
+        const rows = pendingExcelData.slice(1);
+
+        let importedCount = 0;
+        rows.forEach((row, idx) => {
+            if (!row || row.length === 0 || !row[0]) return;
+
+            const item = {
+                id: 'exp-' + Date.now() + '-' + idx,
+                nama: String(row[0] || '').trim(),
+                spesifikasi: String(row[1] || 'Sesuai Spesifikasi Import').trim(),
+                satuan: String(row[2] || 'Unit').trim(),
+                jumlah: parseInt(row[3]) || 1,
+                baik: parseInt(row[4]) || parseInt(row[3]) || 1,
+                rusak: parseInt(row[5]) || 0,
+                keterangan: String(row[6] || 'Import Excel').trim()
+            };
+
+            if (targetCat === 'guiding') guidingItems.push(item);
+            else if (targetCat === 'fo') foItems.push(item);
+            else if (targetCat === 'mice') miceItems.push(item);
+            else if (targetCat === 'bhp') bhpItems.push(item);
+
+            importedCount++;
+        });
+
+        uploadedDocsHistory.unshift({
+            name: document.getElementById('preview-file-name').innerText || 'import.xlsx',
+            type: 'Excel',
+            category: targetCat.toUpperCase(),
+            date: new Date().toISOString().split('T')[0],
+            rows: importedCount
+        });
+
+        saveData();
+        renderAllTables();
+        clearUploadPreview();
+        showToast(`Berhasil mengimpor ${importedCount} data inventaris!`, 'success');
+    }
+}
+
+function renderUploadPreview(data, fileName) {
+    const container = document.getElementById('upload-preview-container');
+    const thead = document.getElementById('preview-table-head');
+    const tbody = document.getElementById('preview-table-body');
+    document.getElementById('preview-file-name').innerText = fileName;
+
+    if (!data || data.length === 0) return;
+
+    const headers = data[0];
+    thead.innerHTML = headers.map(h => `<th class="p-2">${h || ''}</th>`).join('');
+
+    const rows = data.slice(1, 10); // Show top 9 preview rows
+    tbody.innerHTML = rows.map(r => `
+        <tr>
+            ${r.map(c => `<td class="p-2 border-t border-slate-100">${c !== undefined ? c : ''}</td>`).join('')}
+        </tr>
+    `).join('');
+
+    container.classList.remove('hidden');
+}
+
+function clearUploadPreview() {
+    pendingExcelData = null;
+    document.getElementById('upload-preview-container').classList.add('hidden');
+}
+
+function downloadExcelTemplate() {
+    const headers = [["Nama Barang / Bahan", "Spesifikasi Detail", "Satuan", "Jumlah Unit", "Jumlah Baik", "Jumlah Rusak", "Keterangan"]];
+    const sample = [
+        ["Wireless Tour Guide Receiver", "Headset Receiver 16 Channel", "Unit", 10, 10, 0, "Kondisi Baru"],
+        ["Brosur Paket Tour Malang-Blitar", "Art Paper Fullcolor 150gsm", "Rim", 2, 2, 0, "Promosi Wisata"]
+    ];
+
+    const ws = XLSX.utils.aoa_to_sheet(headers.concat(sample));
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Template_Inventaris");
+    XLSX.writeFile(wb, "Template_Inventaris_Lab_ULP.xlsx");
+}
+
+// ---------------------------------------------------------------------
+// DASHBOARD INVENTORY TABLE RENDER
+// ---------------------------------------------------------------------
+function renderDashboardUploadedItems() {
+    const tbody = document.getElementById('dashboard-uploaded-items-body');
+    if (!tbody) return;
+
+    const search = (document.getElementById('dashboard-inventory-search')?.value || '').toLowerCase();
+    const filterCat = document.getElementById('dashboard-category-filter')?.value || 'ALL';
+
+    let allItems = [];
+    if (filterCat === 'ALL' || filterCat === 'GUIDING') {
+        allItems = allItems.concat(guidingItems.map(i => ({ ...i, catLabel: 'Guiding & Sound', catBadge: 'bg-teal-100 text-teal-800' })));
+    }
+    if (filterCat === 'ALL' || filterCat === 'FO') {
+        allItems = allItems.concat(foItems.map(i => ({ ...i, catLabel: 'FO & Ticketing', catBadge: 'bg-blue-100 text-blue-800' })));
+    }
+    if (filterCat === 'ALL' || filterCat === 'MICE') {
+        allItems = allItems.concat(miceItems.map(i => ({ ...i, catLabel: 'MICE & Luggage', catBadge: 'bg-amber-100 text-amber-800' })));
+    }
+    if (filterCat === 'ALL' || filterCat === 'BHP') {
+        allItems = allItems.concat(bhpItems.map(i => ({ ...i, catLabel: 'BHP Supplies', catBadge: 'bg-purple-100 text-purple-800' })));
+    }
+
+    if (search) {
+        allItems = allItems.filter(i => 
+            (i.nama && i.nama.toLowerCase().includes(search)) ||
+            (i.spesifikasi && i.spesifikasi.toLowerCase().includes(search))
+        );
+    }
+
+    if (allItems.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400 italic">Tidak ada item inventaris yang ditemukan.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = allItems.map((item, idx) => {
+        const baik = parseInt(item.baik) || 0;
+        const rusak = parseInt(item.rusak) || 0;
+        let condBadge = '<span class="text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded font-bold">100% Baik</span>';
+        if (rusak > 0) {
+            condBadge = `<span class="text-amber-700 bg-amber-50 px-2 py-0.5 rounded font-bold">${baik} Baik / ${rusak} Rusak</span>`;
+        }
+
+        return `
+            <tr class="hover:bg-slate-50 transition-colors">
+                <td class="p-2.5 text-center font-bold text-slate-400">${idx + 1}</td>
+                <td class="p-2.5"><span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${item.catBadge}">${item.catLabel}</span></td>
+                <td class="p-2.5 font-semibold text-slate-900">${item.nama}</td>
+                <td class="p-2.5 text-slate-600 text-xs">${item.spesifikasi || '-'}</td>
+                <td class="p-2.5 text-center font-bold text-slate-800">${item.jumlah} ${item.satuan || ''}</td>
+                <td class="p-2.5 text-center">${condBadge}</td>
+                <td class="p-2.5 text-slate-500 text-xs">${item.keterangan || '-'}</td>
+            </tr>
+        `;
+    }).join('');
+}
+
+// ---------------------------------------------------------------------
+// OTHER TABS TABLE RENDERING
+// ---------------------------------------------------------------------
+function renderLoanTable() {
+    const tbody = document.getElementById('table-loan-body');
+    if (!tbody) return;
+
+    const search = (document.getElementById('search-loan')?.value || '').toLowerCase();
+    const statusFilter = document.getElementById('filter-loan-status')?.value || 'ALL';
+
+    let filtered = loanItems;
+    if (statusFilter !== 'ALL') {
+        filtered = filtered.filter(l => (l.status || '').toUpperCase() === statusFilter);
+    }
+    if (search) {
+        filtered = filtered.filter(l => l.borrower.toLowerCase().includes(search) || l.item.toLowerCase().includes(search));
+    }
+
+    if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400 italic">Belum ada data peminjaman alat.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = filtered.map((l, i) => {
+        const isDipinjam = l.status === 'Dipinjam';
+        return `
+            <tr class="hover:bg-slate-50 transition-colors">
+                <td class="p-3 text-center font-bold text-slate-400">${i + 1}</td>
+                <td class="p-3 text-center">
+                    ${l.photo ? `<img src="${l.photo}" class="w-9 h-9 rounded-lg object-cover mx-auto shadow-xs border">` : '<span class="text-xl">🎤</span>'}
+                </td>
+                <td class="p-3 font-semibold text-slate-900">${l.borrower}</td>
+                <td class="p-3 font-medium text-slate-800">${l.item}</td>
+                <td class="p-3 text-slate-600">${l.dateBorrow || '-'}</td>
+                <td class="p-3 text-slate-600">${l.dateReturn || '-'}</td>
+                <td class="p-3 text-center">
+                    <span class="${isDipinjam ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800'} text-[10px] font-bold px-2 py-0.5 rounded-full">
+                        ${l.status}
+                    </span>
+                </td>
+                <td class="p-3 no-print text-center space-x-1">
+                    ${isDipinjam ? `<button onclick="returnLoanItem('${l.id}')" class="bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-bold px-2 py-1 rounded-lg">Kembalikan</button>` : ''}
+                    <button onclick="deleteInventoryItem('loans', '${l.id}')" class="text-rose-600 hover:text-rose-800 font-bold p-1">&times;</button>
+                </td>
+            </tr>
+        `;
+    }).join('');
+}
+
+function returnLoanItem(id) {
+    const item = loanItems.find(l => l.id === id);
+    if (item) {
+        item.status = 'Sudah Dikembalikan';
+        saveData();
+        renderAllTables();
+        showToast(`Alat "${item.item}" telah dikembalikan.`, 'success');
+    }
+}
+
+function renderGuidingTable() {
+    renderStandardInventoryTable(guidingItems, 'table-guiding-body', 'search-guiding', 'filter-guiding-condition', 'guiding');
+}
+function renderFoTable() {
+    renderStandardInventoryTable(foItems, 'table-fo-body', 'search-fo', null, 'fo');
+}
+function renderMiceTable() {
+    renderStandardInventoryTable(miceItems, 'table-mice-body', 'search-mice', null, 'mice');
+}
+function renderBhpTable() {
+    renderStandardInventoryTable(bhpItems, 'table-bhp-body', 'search-bhp', null, 'bhp');
+}
+
+function renderStandardInventoryTable(list, tbodyId, searchId, filterId, catKey) {
+    const tbody = document.getElementById(tbodyId);
+    if (!tbody) return;
+
+    const search = searchId ? (document.getElementById(searchId)?.value || '').toLowerCase() : '';
+    let filtered = list;
+
+    if (search) {
+        filtered = filtered.filter(i => i.nama.toLowerCase().includes(search) || (i.spesifikasi && i.spesifikasi.toLowerCase().includes(search)));
+    }
+
+    if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="9" class="p-6 text-center text-slate-400 italic">Data kosong.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = filtered.map((item, i) => `
+        <tr class="hover:bg-slate-50 transition-colors">
+            <td class="p-3 text-center font-bold text-slate-400">${i + 1}</td>
+            <td class="p-3 font-semibold text-slate-900">${item.nama}</td>
+            <td class="p-3 text-slate-600">${item.spesifikasi || '-'}</td>
+            <td class="p-3 text-slate-600">${item.satuan || 'Unit'}</td>
+            <td class="p-3 text-center font-bold text-slate-900">${item.jumlah}</td>
+            <td class="p-3 text-center text-emerald-700 font-bold">${item.baik !== undefined ? item.baik : item.jumlah}</td>
+            <td class="p-3 text-center text-rose-600 font-bold">${item.rusak !== undefined ? item.rusak : 0}</td>
+            <td class="p-3 text-slate-500">${item.keterangan || '-'}</td>
+            <td class="p-3 no-print text-center space-x-1">
+                <button onclick="editInventoryItem('${catKey}', '${item.id}')" class="text-blue-600 hover:text-blue-800 font-bold text-xs">Edit</button>
+                <button onclick="deleteInventoryItem('${catKey}', '${item.id}')" class="text-rose-600 hover:text-rose-800 font-bold text-xs">&times;</button>
+            </td>
+        </tr>
+    `).join('');
+}
+
+function renderJournalTable() {
+    const tbody = document.getElementById('table-journal-body');
+    if (!tbody) return;
+
+    const search = (document.getElementById('search-journal')?.value || '').toLowerCase();
+    let filtered = journalItems;
+
+    if (search) {
+        filtered = filtered.filter(j => j.materi.toLowerCase().includes(search) || j.className.toLowerCase().includes(search) || j.teacher.toLowerCase().includes(search));
+    }
+
+    if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400 italic">Belum ada jurnal kegiatan praktik.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = filtered.map((j, i) => `
+        <tr class="hover:bg-slate-50 transition-colors">
+            <td class="p-3 text-center font-bold text-slate-400">${i + 1}</td>
+            <td class="p-3 text-center">
+                ${j.photo ? `<img src="${j.photo}" class="w-9 h-9 rounded-lg object-cover mx-auto border shadow-xs">` : '<span class="text-xl">📸</span>'}
+            </td>
+            <td class="p-3 font-semibold text-slate-800">${j.date}</td>
+            <td class="p-3"><strong class="text-slate-900 block">${j.className}</strong><span class="text-slate-500 text-[11px]">${j.teacher}</span></td>
+            <td class="p-3 font-medium text-slate-800">${j.materi}</td>
+            <td class="p-3 text-slate-600">${j.notes || '-'}</td>
+            <td class="p-3 no-print text-center">
+                <button onclick="deleteInventoryItem('journals', '${j.id}')" class="text-rose-600 font-bold hover:text-rose-800">&times;</button>
+            </td>
+        </tr>
+    `).join('');
+}
+
+function renderPengadaanTable() {
+    const tbody = document.getElementById('table-pengadaan-body');
+    if (!tbody) return;
+
+    const search = (document.getElementById('search-pengadaan')?.value || '').toLowerCase();
+    let filtered = pengadaanItems;
+
+    if (search) {
+        filtered = filtered.filter(p => p.nama.toLowerCase().includes(search) || p.spesifikasi.toLowerCase().includes(search));
+    }
+
+    if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="p-6 text-center text-slate-400 italic">Belum ada usulan pengadaan.</td></tr>`;
+        return;
+    }
+
+    tbody.innerHTML = filtered.map((p, i) => `
+        <tr class="hover:bg-slate-50 transition-colors">
+            <td class="p-3 text-center font-bold text-slate-400">${i + 1}</td>
+            <td class="p-3 text-center">
+                ${p.photo ? `<img src="${p.photo}" class="w-9 h-9 rounded-lg object-cover mx-auto border shadow-xs">` : '<span class="text-xl">⚠️</span>'}
+            </td>
+            <td class="p-3"><span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded-full">${p.kategori}</span></td>
+            <td class="p-3 font-semibold text-slate-900">${p.nama}</td>
+            <td class="p-3 text-slate-600">${p.spesifikasi}</td>
+            <td class="p-3 text-center font-bold text-slate-900">${p.jumlah}</td>
+            <td class="p-3 text-slate-600"><strong class="text-amber-700 block">${p.estimasi || '-'}</strong>${p.alasan || '-'}</td>
+            <td class="p-3 no-print text-center">
+                <button onclick="deleteInventoryItem('pengadaan', '${p.id}')" class="text-rose-600 font-bold hover:text-rose-800">&times;</button>
+            </td>
+        </tr>
+    `).join('');
+}
+
+// DELETE INVENTORY ITEM
+function deleteInventoryItem(catKey, id) {
+    if (catKey === 'guiding') guidingItems = guidingItems.filter(i => i.id !== id);
+    else if (catKey === 'fo') foItems = foItems.filter(i => i.id !== id);
+    else if (catKey === 'mice') miceItems = miceItems.filter(i => i.id !== id);
+    else if (catKey === 'bhp') bhpItems = bhpItems.filter(i => i.id !== id);
+    else if (catKey === 'loans') loanItems = loanItems.filter(i => i.id !== id);
+    else if (catKey === 'journals') journalItems = journalItems.filter(i => i.id !== id);
+    else if (catKey === 'pengadaan') pengadaanItems = pengadaanItems.filter(i => i.id !== id);
+
+    saveData();
+    renderAllTables();
+    showToast('Data berhasil dihapus.', 'success');
+}
+
+// ---------------------------------------------------------------------
+// UNIFIED FORM MODAL DIALOG LOGIC
+// ---------------------------------------------------------------------
+function openModal(type, id = null) {
+    document.getElementById('form-type').value = type;
+    document.getElementById('form-id').value = id || '';
+    temporaryUploadedPhoto = null;
+
+    // Hide all form field groups
+    document.getElementById('form-fields-loan').classList.add('hidden');
+    document.getElementById('form-fields-inventory').classList.add('hidden');
+    document.getElementById('form-fields-journal').classList.add('hidden');
+    document.getElementById('form-fields-pengadaan').classList.add('hidden');
+
+    const titleEl = document.getElementById('modal-title');
+
+    if (type === 'loan') {
+        titleEl.innerText = id ? 'Edit Peminjaman Alat' : 'Tambah Peminjaman Alat Tour';
+        document.getElementById('form-fields-loan').classList.remove('hidden');
+        document.getElementById('input-loan-date-borrow').value = new Date().toISOString().split('T')[0];
+    } else if (type === 'journal') {
+        titleEl.innerText = 'Entri Jurnal Kegiatan Praktik';
+        document.getElementById('form-fields-journal').classList.remove('hidden');
+        document.getElementById('input-journal-date').value = new Date().toISOString().split('T')[0];
+    } else if (type === 'pengadaan') {
+        titleEl.innerText = 'Tambah Usulan Pengadaan / Perbaikan';
+        document.getElementById('form-fields-pengadaan').classList.remove('hidden');
+    } else {
+        // guiding, fo, mice, bhp
+        titleEl.innerText = `Tambah Inventaris ${type.toUpperCase()}`;
+        document.getElementById('form-fields-inventory').classList.remove('hidden');
+    }
+
+    document.getElementById('item-modal').classList.remove('hidden');
+}
+
+function closeModal() {
+    document.getElementById('item-modal').classList.add('hidden');
+    document.getElementById('modal-form').reset();
+    temporaryUploadedPhoto = null;
+}
+
+function handlePhotoUpload(e, type) {
+    const file = e.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(evt) {
+        temporaryUploadedPhoto = evt.target.result;
+        const img = document.getElementById(`${type}-img-preview`);
+        const ph = document.getElementById(`${type}-img-placeholder`);
+        if (img && ph) {
+            img.src = temporaryUploadedPhoto;
+            img.classList.remove('hidden');
+            ph.classList.add('hidden');
+        }
+    };
+    reader.readAsDataURL(file);
+}
+
+function handleModalSubmit(e) {
+    e.preventDefault();
+    const type = document.getElementById('form-type').value;
+
+    if (type === 'loan') {
+        const borrower = document.getElementById('input-loan-borrower').value.trim();
+        const item = document.getElementById('input-loan-item').value.trim();
+        if (!borrower || !item) {
+            showToast('Harap lengkapi nama peminjam dan alat!', 'error');
+            return;
+        }
+
+        loanItems.unshift({
+            id: 'l-' + Date.now(),
+            borrower: borrower,
+            item: item,
+            dateBorrow: document.getElementById('input-loan-date-borrow').value,
+            dateReturn: document.getElementById('input-loan-date-return').value,
+            status: document.getElementById('input-loan-status').value,
+            photo: temporaryUploadedPhoto || ''
+        });
+
+    } else if (type === 'journal') {
+        const materi = document.getElementById('input-journal-materi').value.trim();
+        const className = document.getElementById('input-journal-class').value.trim();
+        if (!materi || !className) {
+            showToast('Harap lengkapi materi dan kelas!', 'error');
+            return;
+        }
+
+        journalItems.unshift({
+            id: 'j-' + Date.now(),
+            date: document.getElementById('input-journal-date').value,
+            className: className,
+            teacher: document.getElementById('input-journal-teacher').value || signatories.kalabName,
+            materi: materi,
+            notes: document.getElementById('input-journal-notes').value,
+            photo: temporaryUploadedPhoto || ''
+        });
+
+    } else if (type === 'pengadaan') {
+        const nama = document.getElementById('input-pengadaan-nama').value.trim();
+        if (!nama) {
+            showToast('Harap isi nama barang usulan!', 'error');
+            return;
+        }
+
+        pengadaanItems.unshift({
+            id: 'p-' + Date.now(),
+            kategori: document.getElementById('input-pengadaan-kategori').value,
+            nama: nama,
+            spesifikasi: document.getElementById('input-pengadaan-spesifikasi').value,
+            jumlah: parseInt(document.getElementById('input-pengadaan-jumlah').value) || 1,
+            estimasi: document.getElementById('input-pengadaan-estimasi').value,
+            alasan: document.getElementById('input-pengadaan-alasan').value,
+            photo: temporaryUploadedPhoto || ''
+        });
+
+    } else {
+        // Standard inventory item
+        const nama = document.getElementById('input-nama').value.trim();
+        if (!nama) {
+            showToast('Harap isi nama barang/bahan!', 'error');
+            return;
+        }
+
+        const item = {
+            id: 'inv-' + Date.now(),
+            nama: nama,
+            spesifikasi: document.getElementById('input-spesifikasi').value,
+            satuan: document.getElementById('input-satuan').value || 'Unit',
+            jumlah: parseInt(document.getElementById('input-jumlah').value) || 1,
+            baik: parseInt(document.getElementById('input-baik').value) || 1,
+            rusak: parseInt(document.getElementById('input-rusak').value) || 0,
+            keterangan: document.getElementById('input-keterangan').value
+        };
+
+        if (type === 'guiding') guidingItems.unshift(item);
+        else if (type === 'fo') foItems.unshift(item);
+        else if (type === 'mice') miceItems.unshift(item);
+        else if (type === 'bhp') bhpItems.unshift(item);
+    }
+
+    saveData();
+    renderAllTables();
+    closeModal();
+    showToast('Data berhasil disimpan!', 'success');
+}
+
+// ---------------------------------------------------------------------
+// PRINT & DOC EXPORT HELPERS
+// ---------------------------------------------------------------------
+function exportAssetSummaryDoc() {
+    const content = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><title>Laporan Ketersediaan & Kelayakan Aset ULP</title>
+        <style>
+            body { font-family: Arial, sans-serif; font-size: 11pt; }
+            table { border-collapse: collapse; width: 100%; margin-top: 15px; }
+            th, td { border: 1px solid #000; padding: 6px; text-align: left; }
+            th { background-color: #f2f2f2; }
+            .header { text-align: center; font-weight: bold; margin-bottom: 20px; }
+        </style>
+        </head>
+        <body>
+            <div class="header">
+                <h2>SMKS PEMUDA 3 KESAMBEN BLITAR</h2>
+                <h3>KESIMPULAN LAPORAN ASET & KELAYAKAN LAB ULP (FM-SAR-07)</h3>
+                <p>Penanggung Jawab: ${signatories.kalabName} | Luas Lab: 72,00 m²</p>
+            </div>
+
+            <h4>1. Ringkasan Kuantitas Inventaris</h4>
+            <table>
+                <tr>
+                    <th>Kategori Lab ULP</th>
+                    <th>Jumlah Jenis</th>
+                    <th>Total Unit Fisik</th>
+                    <th>Kondisi Baik</th>
+                    <th>Kondisi Rusak</th>
+                </tr>
+                <tr>
+                    <td>Tour Guiding & Sound System</td>
+                    <td>${guidingItems.length}</td>
+                    <td>${guidingItems.reduce((a,c)=>a+(parseInt(c.jumlah)||0),0)}</td>
+                    <td>${guidingItems.reduce((a,c)=>a+(parseInt(c.baik)||0),0)}</td>
+                    <td>${guidingItems.reduce((a,c)=>a+(parseInt(c.rusak)||0),0)}</td>
+                </tr>
+                <tr>
+                    <td>Front Office & Ticketing</td>
+                    <td>${foItems.length}</td>
+                    <td>${foItems.reduce((a,c)=>a+(parseInt(c.jumlah)||0),0)}</td>
+                    <td>${foItems.reduce((a,c)=>a+(parseInt(c.baik)||0),0)}</td>
+                    <td>${foItems.reduce((a,c)=>a+(parseInt(c.rusak)||0),0)}</td>
+                </tr>
+                <tr>
+                    <td>MICE & Luggage Handling</td>
+                    <td>${miceItems.length}</td>
+                    <td>${miceItems.reduce((a,c)=>a+(parseInt(c.jumlah)||0),0)}</td>
+                    <td>${miceItems.reduce((a,c)=>a+(parseInt(c.baik)||0),0)}</td>
+                    <td>${miceItems.reduce((a,c)=>a+(parseInt(c.rusak)||0),0)}</td>
+                </tr>
+            </table>
+
+            <h4>2. Evaluasi & Catatan Kepala Lab ULP</h4>
+            <p>${summaryNotes.replace(/\n/g, '<br>')}</p>
+
+            <br><br>
+            <table style="border:none;">
+                <tr style="border:none;">
+                    <td style="border:none; text-align:center;">
+                        Mengetahui,<br>Kepala Sekolah<br><br><br><br><strong>${signatories.kepsekName}</strong>
+                    </td>
+                    <td style="border:none; text-align:center;">
+                        Diverifikasi,<br>Kepala Lab ULP<br><br><br><br><strong>${signatories.kalabName}</strong>
+                    </td>
+                </tr>
+            </table>
+        </body>
+        </html>
+    `;
+
+    const blob = new Blob(['\ufeff', content], { type: 'application/msword' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `FM-SAR-07_Kesimpulan_Laporan_Aset_ULP.doc`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+}
+
+function printAssetSummary() {
+    const printArea = document.getElementById('print-content-container');
+    printArea.innerHTML = `
+        <h3 class="font-bold text-center underline uppercase mb-3">KESIMPULAN LAPORAN ASET & KELAYAKAN LABORATORIUM ULP</h3>
+        <p class="text-xs mb-4"><strong>Catatan Evaluasi Ka. Lab ULP:</strong><br>${summaryNotes.replace(/\n/g, '<br>')}</p>
+        
+        <table class="w-full text-xs border border-black border-collapse mb-6">
+            <thead>
+                <tr class="bg-gray-200">
+                    <th class="border border-black p-2">Kategori</th>
+                    <th class="border border-black p-2">Total Jenis</th>
+                    <th class="border border-black p-2">Total Unit</th>
+                    <th class="border border-black p-2">Kondisi Baik</th>
+                    <th class="border border-black p-2">Kondisi Rusak</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="border border-black p-2 font-bold">Tour Guiding & Sound</td>
+                    <td class="border border-black p-2 text-center">${guidingItems.length}</td>
+                    <td class="border border-black p-2 text-center">${guidingItems.reduce((a,c)=>a+(parseInt(c.jumlah)||0),0)}</td>
+                    <td class="border border-black p-2 text-center">${guidingItems.reduce((a,c)=>a+(parseInt(c.baik)||0),0)}</td>
+                    <td class="border border-black p-2 text-center">${guidingItems.reduce((a,c)=>a+(parseInt(c.rusak)||0),0)}</td>
+                </tr>
+                <tr>
+                    <td class="border border-black p-2 font-bold">Front Office & Ticketing</td>
+                    <td class="border border-black p-2 text-center">${foItems.length}</td>
+                    <td class="border border-black p-2 text-center">${foItems.reduce((a,c)=>a+(parseInt(c.jumlah)||0),0)}</td>
+                    <td class="border border-black p-2 text-center">${foItems.reduce((a,c)=>a+(parseInt(c.baik)||0),0)}</td>
+                    <td class="border border-black p-2 text-center">${foItems.reduce((a,c)=>a+(parseInt(c.rusak)||0),0)}</td>
+                </tr>
+            </tbody>
+        </table>
+    `;
+    window.print();
+}
+
+function exportCategoryExcel(catKey) {
+    let list = [];
+    let filename = "Inventaris_ULP.xlsx";
+
+    if (catKey === 'guiding') { list = guidingItems; filename = "Inventaris_Guiding_ULP.xlsx"; }
+    else if (catKey === 'fo') { list = foItems; filename = "Inventaris_FO_ULP.xlsx"; }
+    else if (catKey === 'mice') { list = miceItems; filename = "Inventaris_MICE_ULP.xlsx"; }
+    else if (catKey === 'bhp') { list = bhpItems; filename = "Inventaris_BHP_ULP.xlsx"; }
+
+    const ws = XLSX.utils.json_to_sheet(list);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, catKey.toUpperCase());
+    XLSX.writeFile(wb, filename);
+}
+
+function exportToDoc(title, tableHtml) {
+    const content = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head><title>${title}</title>
+        <style>body { font-family: Arial, sans-serif; font-size: 10pt; } table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid #000; padding: 5px; }</style>
+        </head><body>
+        <h3 style="text-align:center;">${title.toUpperCase()}</h3>
+        <p style="text-align:center;">SMKS Pemuda 3 Kesamben Blitar - Lab ULP</p>
+        ${tableHtml}
+        </body></html>
+    `;
+    const blob = new Blob(['\ufeff', content], { type: 'application/msword' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${title.replace(/\s+/g, '_')}.doc`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+}
+
+function printCurrentReport(tabId) {
+    const printArea = document.getElementById('print-content-container');
+    let title = "DAFTAR INVENTARIS LAB ULP";
+    let html = "";
+
+    if (tabId === 'peminjaman') { title = "LAPORAN PEMINJAMAN ALAT TOUR GUIDING"; html = getLoanTableHtml(); }
+    else if (tabId === 'guiding') { title = "DAFTAR INVENTARIS TOUR GUIDING & SOUND SYSTEM"; html = getGuidingTableHtml(); }
+    else if (tabId === 'fo') { title = "DAFTAR INVENTARIS FRONT OFFICE & TICKETING"; html = getFoTableHtml(); }
+    else if (tabId === 'mice') { title = "DAFTAR INVENTARIS MICE & LUGGAGE"; html = getMiceTableHtml(); }
+    else if (tabId === 'bhp') { title = "DAFTAR STOK BHP PARIWISATA ULP"; html = getBhpTableHtml(); }
+    else if (tabId === 'journal') { title = "JURNAL KEGIATAN PRAKTIK LAB ULP"; html = getJournalTableHtml(); }
+    else if (tabId === 'pengadaan') { title = "REKAPITULASI USULAN PENGADAAN SARPRAS ULP"; html = getPengadaanTableHtml(); }
+
+    printArea.innerHTML = `<h3 class="font-bold text-center uppercase mb-3 text-sm">${title}</h3>${html}`;
+    window.print();
+}
+
+function getLoanTableHtml() {
+    return `<table class="w-full border border-black text-xs">
+        <tr class="bg-gray-200"><th class="border border-black p-1">No</th><th class="border border-black p-1">Peminjam</th><th class="border border-black p-1">Alat</th><th class="border border-black p-1">Tgl Pinjam</th><th class="border border-black p-1">Tgl Kembali</th><th class="border border-black p-1">Status</th></tr>
+        ${loanItems.map((l,i)=>`<tr><td class="border border-black p-1 text-center">${i+1}</td><td class="border border-black p-1">${l.borrower}</td><td class="border border-black p-1">${l.item}</td><td class="border border-black p-1">${l.dateBorrow}</td><td class="border border-black p-1">${l.dateReturn}</td><td class="border border-black p-1 text-center">${l.status}</td></tr>`).join('')}
+    </table>`;
+}
+
+function getGuidingTableHtml() {
+    return `<table class="w-full border border-black text-xs">
+        <tr class="bg-gray-200"><th class="border border-black p-1">No</th><th class="border border-black p-1">Nama Barang</th><th class="border border-black p-1">Spesifikasi</th><th class="border border-black p-1">Jumlah</th><th class="border border-black p-1">Baik</th><th class="border border-black p-1">Rusak</th></tr>
+        ${guidingItems.map((g,i)=>`<tr><td class="border border-black p-1 text-center">${i+1}</td><td class="border border-black p-1">${g.nama}</td><td class="border border-black p-1">${g.spesifikasi||'-'}</td><td class="border border-black p-1 text-center">${g.jumlah}</td><td class="border border-black p-1 text-center">${g.baik}</td><td class="border border-black p-1 text-center">${g.rusak}</td></tr>`).join('')}
+    </table>`;
+}
+
+function getFoTableHtml() {
+    return `<table class="w-full border border-black text-xs">
+        <tr class="bg-gray-200"><th class="border border-black p-1">No</th><th class="border border-black p-1">Perangkat FO</th><th class="border border-black p-1">Spesifikasi</th><th class="border border-black p-1">Jumlah</th><th class="border border-black p-1">Baik</th><th class="border border-black p-1">Rusak</th></tr>
+        ${foItems.map((f,i)=>`<tr><td class="border border-black p-1 text-center">${i+1}</td><td class="border border-black p-1">${f.nama}</td><td class="border border-black p-1">${f.spesifikasi||'-'}</td><td class="border border-black p-1 text-center">${f.jumlah}</td><td class="border border-black p-1 text-center">${f.baik}</td><td class="border border-black p-1 text-center">${f.rusak}</td></tr>`).join('')}
+    </table>`;
+}
+
+function getMiceTableHtml() {
+    return `<table class="w-full border border-black text-xs">
+        <tr class="bg-gray-200"><th class="border border-black p-1">No</th><th class="border border-black p-1">Equipment MICE</th><th class="border border-black p-1">Spesifikasi</th><th class="border border-black p-1">Jumlah</th></tr>
+        ${miceItems.map((m,i)=>`<tr><td class="border border-black p-1 text-center">${i+1}</td><td class="border border-black p-1">${m.nama}</td><td class="border border-black p-1">${m.spesifikasi||'-'}</td><td class="border border-black p-1 text-center">${m.jumlah}</td></tr>`).join('')}
+    </table>`;
+}
+
+function getBhpTableHtml() {
+    return `<table class="w-full border border-black text-xs">
+        <tr class="bg-gray-200"><th class="border border-black p-1">No</th><th class="border border-black p-1">Nama BHP</th><th class="border border-black p-1">Spesifikasi</th><th class="border border-black p-1">Stok</th></tr>
+        ${bhpItems.map((b,i)=>`<tr><td class="border border-black p-1 text-center">${i+1}</td><td class="border border-black p-1">${b.nama}</td><td class="border border-black p-1">${b.spesifikasi||'-'}</td><td class="border border-black p-1 text-center">${b.jumlah}</td></tr>`).join('')}
+    </table>`;
+}
+
+function getJournalTableHtml() {
+    return `<table class="w-full border border-black text-xs">
+        <tr class="bg-gray-200"><th class="border border-black p-1">No</th><th class="border border-black p-1">Tanggal</th><th class="border border-black p-1">Kelas & Guru</th><th class="border border-black p-1">Materi</th><th class="border border-black p-1">Catatan</th></tr>
+        ${journalItems.map((j,i)=>`<tr><td class="border border-black p-1 text-center">${i+1}</td><td class="border border-black p-1">${j.date}</td><td class="border border-black p-1">${j.className} (${j.teacher})</td><td class="border border-black p-1">${j.materi}</td><td class="border border-black p-1">${j.notes||'-'}</td></tr>`).join('')}
+    </table>`;
+}
+
+function getPengadaanTableHtml() {
+    return `<table class="w-full border border-black text-xs">
+        <tr class="bg-gray-200"><th class="border border-black p-1">No</th><th class="border border-black p-1">Kategori</th><th class="border border-black p-1">Nama Barang</th><th class="border border-black p-1">Spesifikasi</th><th class="border border-black p-1">Jumlah</th><th class="border border-black p-1">Estimasi & Alasan</th></tr>
+        ${pengadaanItems.map((p,i)=>`<tr><td class="border border-black p-1 text-center">${i+1}</td><td class="border border-black p-1">${p.kategori}</td><td class="border border-black p-1">${p.nama}</td><td class="border border-black p-1">${p.spesifikasi}</td><td class="border border-black p-1 text-center">${p.jumlah}</td><td class="border border-black p-1">${p.estimasi||''} - ${p.alasan||''}</td></tr>`).join('')}
+    </table>`;
+}
+</script>
+
+</body>
+</html>
